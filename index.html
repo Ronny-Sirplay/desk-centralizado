@@ -77,7 +77,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .inp:hover,.fld input:hover,.fld select:hover,.fld textarea:hover{border-color:var(--fg-3)}
 .inp:focus,.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--focus);background:var(--surface);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 18%,transparent)}
 .fld input[readonly]{background:var(--surface-3);color:var(--fg-2)}
-.fld .hint{font-size:12px;color:var(--fg-3)}
+.fld .fhint,.fhint{display:block;font-size:12px;color:var(--fg-3);margin-top:4px;line-height:1.4}
 .fld .warn{font-size:12px;color:var(--warn)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -2221,7 +2221,7 @@ function openTask(id, preset = {}) {
       </div>
       <div class="row3">
         <div class="fld"><label>Canal *</label><select name="canal">${opts(catVals('canal', o.canal), o.canal)}</select></div>
-        <div class="fld"><label>N° Ticket</label><input name="ticket" class="mono" value="${esc(o.ticket || '')}"><div class="hint" id="tHint"></div></div>
+        <div class="fld"><label>N° Ticket</label><input name="ticket" class="mono" value="${esc(o.ticket || '')}"><div class="fhint" id="tHint"></div></div>
         <div class="fld"><label>Operador</label><select name="operador">${opts(operadoresActivos(o.operador), o.operador, '—')}</select></div>
       </div>
       <div class="row2">
@@ -2231,7 +2231,7 @@ function openTask(id, preset = {}) {
       <div class="fld"><label>Título del task *</label><textarea name="titulo" rows="2" placeholder="Asunto del task o del ticket">${esc(o.titulo || '')}</textarea></div>
     </div>
     <div class="sect"><h4>${ico('history', 'sm')}Seguimiento</h4>
-      <div class="fld"><label>Observaciones</label><textarea name="observaciones" placeholder="Seguimiento interno, ej.: Sin actualización 01/11 · Seguimiento 06/10">${esc(o.observaciones || '')}</textarea><div class="hint">Al escribir aquí se registra la «Fecha de revisión» (cuenta como revisado en el reporte).</div></div>
+      <div class="fld"><label>Observaciones</label><textarea name="observaciones" placeholder="Seguimiento interno, ej.: Sin actualización 01/11 · Seguimiento 06/10">${esc(o.observaciones || '')}</textarea><div class="fhint">Al escribir aquí se registra la «Fecha de revisión» (cuenta como revisado en el reporte).</div></div>
       <div class="fld"><label>Respuesta al task / solicitud</label><textarea name="respuesta" placeholder="Comentario de cierre o respuesta recibida">${esc(o.respuesta || '')}</textarea></div>
       <label class="switch"><input type="checkbox" name="resuelto" ${o.resuelto ? 'checked' : ''}><b>Resuelto</b><span class="muted" style="font-size:12.5px">la fecha de resolución se registra sola</span></label>
     </div>
@@ -2505,7 +2505,7 @@ function openReembolso(id, tpId = null, after) {
       <div class="row2"><div class="fld"><label>Motivo</label><select name="motivo">${opts(catVals('motivo_reembolso', o.motivo), o.motivo, '—')}</select></div>
         <div class="fld"><label>Operador</label><select name="operador">${opts(operadoresActivos(o.operador), o.operador, '—')}</select></div></div>
       <div class="fld"><label>Observaciones</label><textarea name="observaciones" placeholder="Para solicitudes internas o masivas, pega aquí el enlace">${esc(o.observaciones || '')}</textarea></div>
-      ${isNew ? '<div class="hint muted" style="font-size:12.5px">La fecha y hora se registran automáticamente.</div>' : `<div class="muted" style="font-size:12.5px">Registrado ${fmtDT(o.fecha)}${isAdmin() ? ' · <a href="#" id="reDel" style="color:var(--bad)">Eliminar</a>' : ''}</div>`}</div>`,
+      ${isNew ? '<div class="fhint muted" style="font-size:12.5px">La fecha y hora se registran automáticamente.</div>' : `<div class="muted" style="font-size:12.5px">Registrado ${fmtDT(o.fecha)}${isAdmin() ? ' · <a href="#" id="reDel" style="color:var(--bad)">Eliminar</a>' : ''}</div>`}</div>`,
     onMount: m => { $('#reDel', m) && ($('#reDel', m).onclick = async e => { e.preventDefault(); if (!(await confirmDlg('¿Eliminar este reembolso?', { ok: 'Eliminar', danger: true }))) return; try { await API.remove('reembolsos', id); removeLocal('reembolsos', id); $('.modal-f [data-x]', m)?.click(); paintAll(); after && after(); toast('Reembolso eliminado'); } catch (er) { toastErr(er); } }); },
     onOk: async m => {
       const f = readForm(m); if (!f.usuario) { toast('Indica el usuario', { err: true }); return false; } if (f.monto == null) { toast('Indica el monto', { err: true }); return false; }
@@ -3642,7 +3642,7 @@ function viewUsuarios(root) {
         <div class="row2"><div class="fld"><label>Correo *</label><input name="email" type="email" value="${esc(o.email || '')}" ${isNew ? '' : 'readonly'} placeholder="nombre@sirplay.com"></div>
           <div class="fld"><label>Idioma del usuario</label><select name="idioma"><option value="es" ${o.idioma !== 'it' ? 'selected' : ''}>Español</option><option value="it" ${o.idioma === 'it' ? 'selected' : ''}>Italiano</option></select></div></div>
         <div class="fld"><label>Perfil</label><div class="seg" id="usRol">${Object.entries(ROLES).map(([k, l]) => `<button type="button" data-v="${k}" class="${o.rol === k ? 'on' : ''}" ${!isNew && o.id === S.me.id && k !== 'admin' ? 'disabled title="No puedes quitarte el perfil de administrador"' : ''}>${l}</button>`).join('')}</div><input type="hidden" name="rol" value="${o.rol}"></div>
-        ${isNew ? `<div class="fld"><label>Contraseña inicial *</label><div style="display:flex;gap:6px"><input name="password" class="mono" value="${gen}"><button class="btn" type="button" id="cpw" title="Copiar">${ico('copy', 'sm')}</button></div><div class="hint">Es temporal: al entrar por primera vez deberá crear la suya.</div></div>
+        ${isNew ? `<div class="fld"><label>Contraseña inicial *</label><div style="display:flex;gap:6px"><input name="password" class="mono" value="${gen}"><button class="btn" type="button" id="cpw" title="Copiar">${ico('copy', 'sm')}</button></div><div class="fhint">Es temporal: al entrar por primera vez deberá crear la suya.</div></div>
         <label class="switch"><input type="checkbox" name="enviar"><span>Enviar el acceso por correo al usuario</span></label>` : ''}
       </div>`,
       onMount: m => {
