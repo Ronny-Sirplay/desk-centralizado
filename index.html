@@ -630,6 +630,19 @@ mark{background:var(--gold-soft);color:inherit;padding:0 1px;border-radius:2px}
 .guia-mini p svg{flex:none;margin-top:2px;color:var(--brand)}
 @media (max-width:700px){.resp-opts{grid-template-columns:1fr}}
 
+/* filas que abren un task (resumen de turno) */
+.repcard tr.clk{cursor:pointer}
+.repcard tr.clk:hover td{background:color-mix(in srgb,var(--brand) 7%,transparent)}
+/* último task revisado */
+.t tbody tr.ult td{background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.t tbody tr.ult td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+.t tbody tr.ult.flash td{animation:ultFlash 1.4s ease-out}
+@keyframes ultFlash{0%{background:color-mix(in srgb,var(--gold) 45%,var(--surface))}100%{background:color-mix(in srgb,var(--gold) 12%,var(--surface))}}
+.ult-btn{display:inline-flex;align-items:center;gap:6px}
+.ult-dot{width:9px;height:9px;border-radius:2px;background:var(--gold);display:inline-block}
+.fld label .seg.sm{margin-left:6px;vertical-align:middle}
+.seg.sm button{padding:1px 8px;font-size:10.5px;text-transform:none;letter-spacing:0;line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -730,6 +743,12 @@ const IT = {
   'Ver texto original de la Sheet': 'Vedi testo originale della Sheet', 'Sin usuarios de prueba. Usa «Agregar usuario de prueba».': 'Nessun utente di prova. Usa «Aggiungi utente di prova».',
   'usuario': 'utente', 'contraseña': 'password', 'Cada usuario de prueba necesita un nombre de usuario': 'Ogni utente di prova ha bisogno di un nome utente',
   'Tipos de usuario test': 'Tipi di utente di prova',
+  'Horas de turno': 'Ore di turno', 'Ej.: Yessica = 6': 'Es.: Yessica = 6', 'Formato: «Todos = 8» o «Alias = 6» (entre 1 y 24 horas)': 'Formato: «Todos = 8» o «Alias = 6» (tra 1 e 24 ore)',
+  'Ir al último revisado': 'Vai all’ultimo rivisto', 'Ir a la fila del último task que abriste (queda marcada en dorado)': 'Vai alla riga dell’ultimo task che hai aperto (resta evidenziata in oro)',
+  'Último task que abriste': 'Ultimo task che hai aperto', 'El último task revisado no está en la selección actual: revisa los filtros': 'L’ultimo task rivisto non è nella selezione attuale: controlla i filtri',
+  '¿Inicias tu turno?': 'Inizi il turno?', 'Ahora no': 'Non ora', 'Recordarme en 30 min': 'Ricordamelo tra 30 min', '¿Finalizas tu turno?': 'Chiudi il turno?',
+  'Todavía no has iniciado tu turno en el Desk.': 'Non hai ancora iniziato il turno nel Desk.',
+  'Todavía no has iniciado tu turno. Se registrará la hora de inicio y la foto de pendientes con la que arrancas. Al finalizar verás el resumen de lo gestionado.': 'Non hai ancora iniziato il turno. Verranno registrati l’ora di inizio e i pendenti con cui parti. Alla chiusura vedrai il riepilogo di quanto gestito.',
   'Respaldos': 'Backup', 'Copia de seguridad en Excel: en tu equipo o en Google Drive': 'Copia di sicurezza in Excel: sul tuo computer o su Google Drive',
   'Hacer un respaldo': 'Fare un backup', 'Sin respaldos todavía': 'Ancora nessun backup', 'Al día · hoy': 'Aggiornato · oggi',
   'Descargar a este equipo': 'Scarica su questo computer', 'Se guarda en tu carpeta de Descargas.': 'Viene salvato nella cartella Download.',
@@ -902,7 +921,7 @@ const IT_RX = [
   [/^hace un momento$/, 'un attimo fa'], [/^hace (\d+) min$/, '$1 min fa'], [/^hace (\d+) h$/, '$1 h fa'], [/^hace (\d+) d$/, '$1 g fa'], [/^(\d+) d$/, '$1 g'],
   [/^En turno · (.+)$/, 'In turno · $1'], [/^En turno desde (.+)$/, 'In turno dalle $1'], [/^desde (\d\d:\d\d) · (.+)$/, 'dalle $1 · $2'], [/^Mi turno \((.+)\)$/, 'Il mio turno ($1)'],
   [/^Turno iniciado a las (.+)$/, 'Turno iniziato alle $1'], [/^Turno iniciado (.+)$/, 'Turno iniziato $1'], [/^Turno cerrado · (.+)$/, 'Turno chiuso · $1'],
-  [/^Activos (\d+)$/, 'Attivi $1'], [/^Leyendo (.+)…$/, 'Lettura: $1…'], [/^Último hace (\d+) días$/, 'Ultimo $1 giorni fa'], [/^Al día · hace (\d+) días?$/, 'Aggiornato · $1 giorni fa'], [/^El último respaldo fue hace (\d+) días\.$/, 'L’ultimo backup risale a $1 giorni fa.'], [/^En la carpeta «(.+)» de tu Drive\.$/, 'Nella cartella «$1» del tuo Drive.'], [/^Se recomienda un respaldo por semana/, 'Si consiglia un backup a settimana'], [/^Máximo (\d+) usuarios de prueba por tipo \((.+)\)$/, 'Massimo $1 utenti di prova per tipo ($2)'], [/^Máximo (\d+) usuarios de prueba por tipo: (.+) tiene (\d+)$/, 'Massimo $1 utenti di prova per tipo: $2 ne ha $3'], [/^Históricos (\d+)$/, 'Storici $1'], [/^Todos (\d+)$/, 'Tutti $1'], [/^Deporte (\d+)$/, 'Sport $1'], [/^Bonos (\d+)$/, 'Bonus $1'], [/^Otros (\d+)$/, 'Altri $1'],
+  [/^Activos (\d+)$/, 'Attivi $1'], [/^Llevas (.+) en turno\.?$/, 'Sei in turno da $1'], [/^Tienes un turno abierto desde las (\d\d:\d\d): recuerda finalizarlo antes de salir$/, 'Hai un turno aperto dalle $1: ricordati di chiuderlo prima di uscire'], [/^Leyendo (.+)…$/, 'Lettura: $1…'], [/^Último hace (\d+) días$/, 'Ultimo $1 giorni fa'], [/^Al día · hace (\d+) días?$/, 'Aggiornato · $1 giorni fa'], [/^El último respaldo fue hace (\d+) días\.$/, 'L’ultimo backup risale a $1 giorni fa.'], [/^En la carpeta «(.+)» de tu Drive\.$/, 'Nella cartella «$1» del tuo Drive.'], [/^Se recomienda un respaldo por semana/, 'Si consiglia un backup a settimana'], [/^Máximo (\d+) usuarios de prueba por tipo \((.+)\)$/, 'Massimo $1 utenti di prova per tipo ($2)'], [/^Máximo (\d+) usuarios de prueba por tipo: (.+) tiene (\d+)$/, 'Massimo $1 utenti di prova per tipo: $2 ne ha $3'], [/^Históricos (\d+)$/, 'Storici $1'], [/^Todos (\d+)$/, 'Tutti $1'], [/^Deporte (\d+)$/, 'Sport $1'], [/^Bonos (\d+)$/, 'Bonus $1'], [/^Otros (\d+)$/, 'Altri $1'],
   [/^(.+) · Soporte$/, '$1 · Supporto'], [/^(.+) · Administrador$/, '$1 · Amministratore'],
   [/^(Buenos días|Buenas tardes|Buenas noches), (.+)$/, (m, a, b) => `${{ 'Buenos días': 'Buongiorno', 'Buenas tardes': 'Buon pomeriggio', 'Buenas noches': 'Buonasera' }[a]}, ${b}`],
   [/^asignados a (.+)$/, 'assegnati a $1'], [/^resueltos por (.+)$/, 'risolti da $1'], [/^equipo: (.+)$/, 'team: $1'], [/^último (.+)$/, 'ultimo $1'], [/^monto (.+)$/, 'importo $1'],
@@ -1113,11 +1132,12 @@ const CAT_DEFAULT = (() => {
   add('gestion_riesgo', ['Sirplay', 'Cliente', 'N.N.']);
   add('motivo_reembolso', ['External Error', 'A solicitud del cliente', 'Solicitud Interna Sirplay', 'Reembolso masivo']);
   add('tipo_enlace', ['Deporte', 'Casino', 'CMS', 'Bonos', 'Sport Manager', 'Otros']);
+  add('horas_turno', ['Todos = 8']);
   add('tipo_usuario_test', ['User', 'Agency', 'Agency Marketing', 'Cashier', 'Terminal', 'Promoter', 'Operator', 'Master']);
   add('medio_pago', ['Manual', 'Deposito', 'Retiro', 'BIND', 'Totalcoin', 'Mercadopago', 'Spay', 'PIX', 'PayFun', 'Paystack', 'Pagomedios', 'Interact', 'Coinpayment', 'Metamask', 'Changelly', 'Monnify', 'Cartao', 'Interac', 'InPay', 'Nowpayments']);
   return out;
 })();
-const CAT_LABEL = { canal: 'Canales', proveedor: 'Proveedores', idioma: 'Idiomas', tipo_cliente: 'Tipos de cliente', gestion_riesgo: 'Gestión de riesgo', motivo_reembolso: 'Motivos de reembolso', tipo_enlace: 'Tipos de enlace', medio_pago: 'Medios de pago', tipo_usuario_test: 'Tipos de usuario test' };
+const CAT_LABEL = { canal: 'Canales', proveedor: 'Proveedores', idioma: 'Idiomas', tipo_cliente: 'Tipos de cliente', gestion_riesgo: 'Gestión de riesgo', motivo_reembolso: 'Motivos de reembolso', tipo_enlace: 'Tipos de enlace', medio_pago: 'Medios de pago', tipo_usuario_test: 'Tipos de usuario test', horas_turno: 'Horas de turno' };
 const ROLES = { admin: 'Administrador', soporte: 'Soporte', kam: 'KAM' };
 
 /* ---------- mensajes de error legibles ---------- */
@@ -1426,7 +1446,7 @@ const toastErr = e => toast(niceErr(e), { err: true, ms: 5500 });
 
 let drawerState = null;
 function openDrawer({ title, meta = '', tabs = null, body, foot = '', wide = false, onMount, dirtyCheck = true }) {
-  closeDrawer(true);
+  closeDrawer(true, true);
   const scrim = document.createElement('div'); scrim.className = 'scrim';
   const d = document.createElement('aside'); d.className = 'drawer' + (wide ? ' wide' : ''); d.setAttribute('role', 'dialog');
   d.innerHTML = `<div class="drawer-h"><div class="grow"><h3>${title}</h3>${meta ? `<div class="meta">${meta}</div>` : ''}</div>
@@ -1441,10 +1461,13 @@ function openDrawer({ title, meta = '', tabs = null, body, foot = '', wide = fal
   setTimeout(() => { const f = d.querySelector('[autofocus]'); f && f.focus(); }, 60);
   return d;
 }
-async function closeDrawer(force) {
+async function closeDrawer(force, silent) {
   if (!drawerState) return true;
   if (!force && drawerState.dirty && drawerState.dirtyCheck && !(await confirmDlg('Hay cambios sin guardar. ¿Descartarlos?', { ok: 'Descartar', danger: true }))) return false;
-  drawerState.el.remove(); drawerState.scrim.remove(); drawerState = null; return true;
+  const after = silent ? null : drawerState.onClosed;   // p. ej. volver al resumen de turno desde el que se abrió
+  drawerState.el.remove(); drawerState.scrim.remove(); drawerState = null;
+  if (after) setTimeout(after, 0);
+  return true;
 }
 function modal({ title, body, ok = 'Aceptar', cancel = 'Cancelar', danger = false, wide = false, onOk, onMount }) {
   return new Promise(res => {
@@ -1738,6 +1761,7 @@ async function enter(user) {
     API.subscribe(onRemoteChange, setLive);
     API.presence(S.me, ids => { S.online = new Set(ids); repaint(); });
     registrarSesion();
+    iniciarRecordatorios();
     route();
     if (unreadMsgs()) toast(`Tienes ${unreadMsgs()} mensaje(s) sin leer`, { action: { label: 'Ver', fn: () => abrirMensajes() } });
   } catch (e) { console.error(e); screenMsg('No se pudo cargar', `<p style="margin:0">${esc(niceErr(e))}</p>`); }
@@ -2126,7 +2150,7 @@ function viewTasks(root) {
       <div class="fld q"><label>Buscar</label><input type="search" id="tkQ" value="${esc(FT.q)}" placeholder="Ticket, N° task, título, observación, respuesta…"></div>
       <button class="btn ghost" id="tkX" type="button">Limpiar</button>
     </div>
-    <div class="bar"><div class="l"><span class="muted" id="tkInfo"></span></div>
+    <div class="bar"><div class="l"><span class="muted" id="tkInfo"></span><button class="btn sm ult-btn" id="tkUlt" ${ULT.id ? '' : 'hidden'} title="Ir a la fila del último task que abriste (queda marcada en dorado)"><span class="ult-dot"></span>Ir al último revisado</button></div>
       <div class="l"><button class="btn sm" id="tkCsv">${ico('download', 'sm')}Exportar CSV</button><div id="tkPg"></div></div></div>
     <div class="tbl-wrap"><table class="t" id="tkT"></table></div>`;
 
@@ -2145,6 +2169,7 @@ function viewTasks(root) {
   $('#tkQ').oninput = debounce(e => set('q', e.target.value), 180);
   $('#tkX').onclick = () => { Object.assign(FT, { rng: '30', q: '', cli: '', canal: '', op: '', est: '', idioma: '', tipo: '', page: 0 }); [FT.desde, FT.hasta] = rangeFrom('30'); route(S.route); };
   bindPager($('#tkPg'), FT, () => paint());
+  $('#tkUlt').onclick = () => irUltimo(true);
   $('#tkK').onclick = e => {
     const k = e.target.closest('[data-act]'); if (!k) return;
     if (k.dataset.act === 'pend') Object.assign(FT, { est: 'Pendiente', rng: 'todo', desde: '', hasta: '', op: '' });
@@ -2161,7 +2186,7 @@ function viewTasks(root) {
     const th = e.target.closest('th[data-s]');
     if (th) { const k = th.dataset.s; if (FT.sort === k) FT.dir *= -1; else { FT.sort = k; FT.dir = /fecha|fres/.test(k) ? -1 : 1; } return paint(); }
     const tg = e.target.closest('[data-tog]'); if (tg) { e.stopPropagation(); return toggleTask(+tg.dataset.tog); }
-    if (e.target.closest('a')) return;
+    if (e.target.closest('a')) { const tl = e.target.closest('tr[data-id]'); if (tl) marcarUltimo(+tl.dataset.id); return; }
     const tr = e.target.closest('tr[data-id]'); if (tr) openTask(+tr.dataset.id);
   };
 
@@ -2179,18 +2204,46 @@ function viewTasks(root) {
     $('#tkPg').innerHTML = pagerHTML(FT, rows.length);
     $('#tkInfo').textContent = `${fmtN(rows.length)} de ${fmtN(S.tasks.length)} tasks`;
     const slice = rows.slice(FT.page * FT.size, (FT.page + 1) * FT.size);
+    // al redibujar (p. ej. por un cambio de otra persona en vivo) se conserva la posición de la lista
+    const wrap = $('#tkT').closest('.tbl-wrap'), sy = window.scrollY, wy = wrap ? wrap.scrollTop : 0;
     $('#tkT').innerHTML = `<thead><tr><th>Estado</th>${thS(FT, 'fecha', 'Fecha')}${thS(FT, 'idioma', 'Idioma', 'hide-md')}${thS(FT, 'cliente', 'Cliente')}${thS(FT, 'canal', 'Canal', 'hide-sm')}${thS(FT, 'ticket', 'Ticket')}${thS(FT, 'task', 'N° Task', 'hide-sm')}${thS(FT, 'titulo', 'Título · seguimiento')}${thS(FT, 'operador', 'Operador', 'hide-sm')}${thS(FT, 'fres', 'Resolución', 'hide-md')}<th class="hide-sm"></th></tr></thead><tbody>` +
       (slice.length ? slice.map(t => {
         const sub = [t.observaciones && '💬 ' + t.observaciones, t.respuesta && '↩ ' + t.respuesta].filter(Boolean).join('  ·  ');
-        return `<tr data-id="${t.id}"><td class="nw">${stTask(t)}</td><td class="nw num">${fmtD(t.fecha)}<div class="muted" style="font-size:12px">${toD(t.fecha) ? pad(toD(t.fecha).getHours()) + ':' + pad(toD(t.fecha).getMinutes()) : ''}</div></td><td class="nw hide-md">${esc(t.idioma || '')}</td><td class="nw">${hl(cliName(t.cliente_id), FT.q)}</td><td class="nw hide-sm">${esc(t.canal || '')}</td>
+        return `<tr data-id="${t.id}"${t.id === ULT.id ? ' class="ult" title="Último task que abriste"' : ''}><td class="nw">${stTask(t)}</td><td class="nw num">${fmtD(t.fecha)}<div class="muted" style="font-size:12px">${toD(t.fecha) ? pad(toD(t.fecha).getHours()) + ':' + pad(toD(t.fecha).getMinutes()) : ''}</div></td><td class="nw hide-md">${esc(t.idioma || '')}</td><td class="nw">${hl(cliName(t.cliente_id), FT.q)}</td><td class="nw hide-sm">${esc(t.canal || '')}</td>
           <td class="nw mono">${hl(t.ticket, FT.q)}</td><td class="nw mono hide-sm">${hl(t.task, FT.q)}${tagTipo(tipoTask(t.task, t.link))}</td>
           <td class="ttl"><b>${hl(t.titulo, FT.q)}</b>${sub ? `<div class="sub">${hl(sub, FT.q)}</div>` : ''}</td>
           <td class="nw hide-sm">${esc(t.operador || '')}</td><td class="nw num hide-md">${fmtD(t.fecha_resolucion)}${t.resuelto_por && aliasOf(t.resuelto_por) ? `<div class="muted" style="font-size:12px">por ${esc(aliasOf(t.resuelto_por))}</div>` : ''}</td>
           <td class="nw hide-sm">${isUrl(t.link) ? `<a class="btn icon sm ghost" href="${esc(t.link)}" target="_blank" rel="noopener" title="Abrir task">${ico('ext', 'sm')}</a>` : ''}</td></tr>`;
       }).join('') : `<tr><td colspan="11"><div class="empty">${ico('inbox')}<div>No hay tasks con estos filtros.</div></div></td></tr>`) + '</tbody>';
+    if (wrap) wrap.scrollTop = wy; if (window.scrollY !== sy) window.scrollTo(0, sy);
   }
   CUR.paint = paint; paint();
 }
+
+/* ---------- último task revisado: queda marcado y se puede volver a él ---------- */
+const ULT = { id: (() => { try { return +sessionStorage.getItem('desk_ult_task') || null; } catch (e) { return null; } })() };
+function marcarUltimo(id) {
+  if (!id) return; ULT.id = id;
+  try { sessionStorage.setItem('desk_ult_task', String(id)); } catch (e) {}
+  $$('#tkT tr.ult').forEach(r => { r.classList.remove('ult', 'flash'); r.removeAttribute('title'); });
+  const r = $(`#tkT tr[data-id="${id}"]`); if (r) { r.classList.add('ult'); r.title = tr('Último task que abriste'); }
+  const b = $('#tkUlt'); if (b) b.hidden = false;
+}
+function irUltimo(cambiarPagina) {
+  if (!ULT.id || S.route !== 'tasks') return;
+  let r = $(`#tkT tr[data-id="${ULT.id}"]`);
+  if (!r && cambiarPagina) {
+    const rows = sortBy(filtTasks(), FT, taskSortVal), i = rows.findIndex(t => t.id === ULT.id);
+    if (i < 0) return toast('El último task revisado no está en la selección actual: revisa los filtros');
+    FT.page = Math.floor(i / FT.size); CUR.paint && CUR.paint(); r = $(`#tkT tr[data-id="${ULT.id}"]`);
+  }
+  if (!r) return;
+  const bx = r.getBoundingClientRect(), fuera = bx.top < 70 || bx.bottom > innerHeight - 10;
+  if (fuera || cambiarPagina) r.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash');
+}
+// al volver a la pestaña del Desk (después de abrir un enlace), la lista se ubica en el último task revisado
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => irUltimo(false), 150); });
 function taskSortVal(t, k) {
   if (k === 'fecha') return t.fecha || ''; if (k === 'fres') return t.fecha_resolucion || '';
   if (k === 'cliente') return norm(cliName(t.cliente_id));
@@ -2209,6 +2262,7 @@ function openTask(id, preset = {}) {
   const isNew = !id;
   const src = isNew ? null : S.tasks.find(x => x.id === id);
   if (!isNew && !src) return toast('El registro ya no existe', { err: true });
+  if (!isNew) marcarUltimo(id);
   const o = isNew ? { idioma: 'ESP', canal: 'Zoho Desk', operador: S.me.alias, resuelto: false, ...preset } : { ...src };
   const title = isNew ? 'Nuevo task' : `<span class="mono">${esc(o.ticket || 'Sin ticket')}</span>${o.task ? ` <span class="muted">·</span> <span class="mono">${esc(o.task)}</span>${tagTipo(tipoTask(o.task, o.link))}` : ''}`;
   const meta = isNew ? 'Fecha, mes y ticket se completan solos al guardar.' : `${esc(cliName(o.cliente_id))} · ${mesNom(toD(o.fecha)?.getMonth())} · creado ${fmtDT(o.fecha)}${o.created_by && aliasOf(o.created_by) ? ' por ' + esc(aliasOf(o.created_by)) : ''}`;
@@ -2774,9 +2828,9 @@ function viewReporte(root) {
   $('#rpOp').onchange = e => { RP.op = e.target.value; paint(); };
   $('#rpTp').onchange = e => { RP.tp = e.target.checked; paint(); };
   $('#rpTi').onchange = e => { RP.tipo = e.target.value; paint(); };
-  $('#rpCopy').onclick = () => repImage('copy');
-  $('#rpPng').onclick = () => repImage('png');
-  $('#rpTxt').onclick = () => copyText(trText(repText()), 'Texto del reporte copiado');
+  $('#rpCopy').onclick = () => { repImage('copy'); recordarTurnoAbierto(); };
+  $('#rpPng').onclick = () => { repImage('png'); recordarTurnoAbierto(); };
+  $('#rpTxt').onclick = () => { copyText(trText(repText()), 'Texto del reporte copiado'); setTimeout(recordarTurnoAbierto, 400); };
   let DATA = null;
   function calc() {
     const corte = corteDe(RP.preset), op = RP.op;
@@ -2865,7 +2919,7 @@ const AN_TEMAS = [
   ['Web, CMS y configuración', /cms|config|banner|web|p[aá]gina|sitio|landing|dominio|domain|ssl|popup|texto|imagen|dise[ñn]o|men[uú]|traduc|idioma|habilit|activ|logo|[ií]cono|css|layout|bot[oó]n|header|interfaz|visual|\bui\b|front|faq|preguntas|seo|t[ií]tulo|palabra|whats?app|mensaj|chat|ios|android|m[oó]vil/],
 ];
 const AN_I18N = {
-  es: { client: 'Cliente', operator: 'Operador', type: 'Tipo', status: 'Estado', channel: 'Canal', all: 'Todos', allClients: 'Todos los clientes', allTeam: 'Todo el equipo', tIssue: 'Issue', tTarea: 'Tarea / Solicitud', tSin: 'Sin código', pend: 'Pendiente', closed: 'Cerrado', search: 'Buscar', from: 'Desde', to: 'Hasta', quick: 'Periodo',
+  es: { opAs: 'Asignado a', opCe: 'Cerrado por', opModeT: 'Asignado a: quién tiene el task. Cerrado por: quién lo marcó como resuelto; las fechas pasan a contar por fecha de cierre.', noReg: '(sin registro)', cerrNote: 'Contando por quién cerró y por fecha de cierre. Los cierres hechos en la Sheet no guardaban quién cerró: aparecen como «(sin registro)».', client: 'Cliente', operator: 'Operador', type: 'Tipo', status: 'Estado', channel: 'Canal', all: 'Todos', allClients: 'Todos los clientes', allTeam: 'Todo el equipo', tIssue: 'Issue', tTarea: 'Tarea / Solicitud', tSin: 'Sin código', pend: 'Pendiente', closed: 'Cerrado', search: 'Buscar', from: 'Desde', to: 'Hasta', quick: 'Periodo',
     kInc: 'Incidencias', kClosed: 'Cerradas', kPend: 'Pendientes', kMed: 'Mediana de resolución', kMedH: 'desde creación hasta cierre', kIT: 'Issues / Tareas', ofTotal: 'del total', issuesPct: 'issues', reqType: 'Tipo de solicitud', inc: 'Incidencias', total: 'Total', others: 'Otros',
     c1t: 'Incidencias por mes y cliente', c1d: 'Barras acumuladas por fecha de creación. Los 7 clientes con más incidencias; el resto en «Otros».',
     c2t: 'Creadas vs. resueltas en el tiempo', c2d: 'Creadas según «Fecha» y resueltas según «Fecha de resolución», dentro del rango.', gAuto: 'Auto', gDay: 'Día', gWeek: 'Semana', gMonth: 'Mes', wk: 'Sem ', created: 'Creadas', resolved: 'Resueltas', balance: 'Balance',
@@ -2877,7 +2931,7 @@ const AN_I18N = {
     c11t: 'Tickets a proveedor por proveedor', c11d: 'Mismo rango de fechas y cliente.',
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], dow: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'], locale: 'es-PE', q: { hoy: 'Hoy', '7': '7 días', '30': '30 días', mes: 'Este mes', mesant: 'Mes anterior', '6m': 'Últimos 6 meses', '12m': 'Últimos 12 meses', anio: 'Este año', todo: 'Todo' }, clear: 'Limpiar filtros', clearT: 'Vuelve a la vista por defecto: últimos 6 meses, todos los clientes y operadores',
     temas: {} },
-  it: { client: 'Cliente', operator: 'Operatore', type: 'Tipo', status: 'Stato', channel: 'Canale', all: 'Tutti', allClients: 'Tutti i clienti', allTeam: 'Tutto il team', tIssue: 'Issue', tTarea: 'Task / Richiesta', tSin: 'Senza codice', pend: 'In sospeso', closed: 'Chiuso', search: 'Cerca', from: 'Da', to: 'A', quick: 'Periodo',
+  it: { opAs: 'Assegnato a', opCe: 'Chiuso da', opModeT: 'Assegnato a: chi ha il task. Chiuso da: chi lo ha segnato come risolto; le date contano dalla data di chiusura.', noReg: '(non registrato)', cerrNote: 'Conteggio per chi ha chiuso e per data di chiusura. Le chiusure fatte nella Sheet non registravano chi chiudeva: appaiono come «(non registrato)».', client: 'Cliente', operator: 'Operatore', type: 'Tipo', status: 'Stato', channel: 'Canale', all: 'Tutti', allClients: 'Tutti i clienti', allTeam: 'Tutto il team', tIssue: 'Issue', tTarea: 'Task / Richiesta', tSin: 'Senza codice', pend: 'In sospeso', closed: 'Chiuso', search: 'Cerca', from: 'Da', to: 'A', quick: 'Periodo',
     kInc: 'Segnalazioni', kClosed: 'Chiuse', kPend: 'In sospeso', kMed: 'Mediana di risoluzione', kMedH: 'dalla creazione alla chiusura', kIT: 'Issue / Task', ofTotal: 'del totale', issuesPct: 'issue', reqType: 'Tipo di richiesta', inc: 'Segnalazioni', total: 'Totale', others: 'Altri',
     c1t: 'Segnalazioni per mese e cliente', c1d: 'Barre impilate per data di creazione. I 7 clienti con più segnalazioni; gli altri in «Altri».',
     c2t: 'Create vs. risolte nel tempo', c2d: 'Create secondo «Data» e risolte secondo «Data di risoluzione», nell’intervallo.', gAuto: 'Auto', gDay: 'Giorno', gWeek: 'Settimana', gMonth: 'Mese', wk: 'Sett. ', created: 'Create', resolved: 'Risolte', balance: 'Saldo',
@@ -2891,7 +2945,7 @@ const AN_I18N = {
     temas: { 'Bonos y promociones': 'Bonus e promozioni', 'Pagos: depósitos y retiros': 'Pagamenti: depositi e prelievi', 'Deportes y apuestas': 'Sport e scommesse', 'Casino y juegos': 'Casinò e giochi', 'Cuenta, acceso y KYC': 'Account, accesso e KYC', 'Agencias y afiliados': 'Agenzie e affiliati', 'Reportes y datos': 'Report e dati', 'Web, CMS y configuración': 'Web, CMS e configurazione', 'Otros': 'Altri' } },
 };
 const AN_RANGOS = ['hoy', '7', '30', 'mes', 'mesant', '6m', '12m', 'anio', 'todo'];
-const AN = { lang: 'es', rng: '6m', desde: '', hasta: '', cli: '', op: '', tipo: '', est: '', canal: '', q: '', gran: 'auto', ttr: 'plataforma', charts: {} };
+const AN = { lang: 'es', opModo: 'asig', rng: '6m', desde: '', hasta: '', cli: '', op: '', tipo: '', est: '', canal: '', q: '', gran: 'auto', ttr: 'plataforma', charts: {} };
 function viewAnalitica(root) {
   AN.lang = LANG;
   const L = () => AN_I18N[AN.lang], t = k => L()[k] ?? AN_I18N.es[k] ?? k;
@@ -2903,7 +2957,7 @@ function viewAnalitica(root) {
   const fmtHrs = h => h == null ? '–' : h < 48 ? `${h.toFixed(1)} h` : `${(h / 24).toFixed(1)} d`;
   const buildRaw = () => S.tasks.map(x => {
     const fechaD = toD(x.fecha), fresD = toD(x.fecha_resolucion), tp = tipoTask(x.task, x.link);
-    return { id: x.id, fechaD, fresD, plataforma: cliName(x.cliente_id) || '(sin cliente)', canal: x.canal || '(sin canal)', operador: x.operador || '(sin operador)', task: x.task, ticket: x.ticket, titulo: x.titulo, link: x.link, resuelto: !!x.resuelto, estado: x.resuelto ? 'Cerrado' : 'Pendiente', tipo: tp || 'Sin código', tema: temaDe(x.titulo), horas: (x.resuelto && fechaD && fresD && fresD >= fechaD) ? (fresD - fechaD) / 36e5 : null, _q: norm([x.ticket, x.task, x.titulo, x.observaciones, x.respuesta, cliName(x.cliente_id), x.operador].join(' ')) };
+    return { id: x.id, fechaD, fresD, plataforma: cliName(x.cliente_id) || '(sin cliente)', canal: x.canal || '(sin canal)', operador: x.operador || '(sin operador)', cerro: x.resuelto ? (aliasOf(x.resuelto_por) || t('noReg')) : '', task: x.task, ticket: x.ticket, titulo: x.titulo, link: x.link, resuelto: !!x.resuelto, estado: x.resuelto ? 'Cerrado' : 'Pendiente', tipo: tp || 'Sin código', tema: temaDe(x.titulo), horas: (x.resuelto && fechaD && fresD && fresD >= fechaD) ? (fresD - fechaD) / 36e5 : null, _q: norm([x.ticket, x.task, x.titulo, x.observaciones, x.respuesta, cliName(x.cliente_id), x.operador].join(' ')) };
   }).filter(o => o.fechaD);
   let RAW = buildRaw();
   const cnt = {}; RAW.forEach(o => cnt[o.plataforma] = (cnt[o.plataforma] || 0) + 1);
@@ -2916,13 +2970,14 @@ function viewAnalitica(root) {
       <div class="fld"><label>${t('quick')}</label><div class="chips" id="anR">${AN_RANGOS.map(k => `<button class="chip ${AN.rng === k ? 'on' : ''}" data-rng="${k}">${L().q[k]}</button>`).join('')}</div></div>
       <div class="fld"><label>${t('from')}</label><input type="date" id="anD" value="${AN.desde}"></div><div class="fld"><label>${t('to')}</label><input type="date" id="anH" value="${AN.hasta}"></div>
       <div class="fld"><label>${t('client')}</label><select id="anC">${`<option value="">${t('allClients')}</option><option value="__jug" ${AN.cli === '__jug' ? 'selected' : ''}>Grupo Jugadon</option>` + uniq('plataforma').map(v => `<option ${v === AN.cli ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
-      <div class="fld"><label>${t('operator')}</label><select id="anO">${`<option value="">${t('allTeam')}</option>` + uniq('operador').map(v => `<option ${v === AN.op ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
+      <div class="fld"><label>${t('operator')} <span class="seg sm" id="anOm" title="${esc(t('opModeT'))}"><button type="button" class="${AN.opModo !== 'cerr' ? 'on' : ''}" data-m="asig">${t('opAs')}</button><button type="button" class="${AN.opModo === 'cerr' ? 'on' : ''}" data-m="cerr">${t('opCe')}</button></span></label><select id="anO">${`<option value="">${t('allTeam')}</option>` + uniq(AN.opModo === 'cerr' ? 'cerro' : 'operador').filter(Boolean).map(v => `<option ${v === AN.op ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
       <div class="fld"><label>${t('type')}</label><select id="anT"><option value="">${t('all')}</option>${['Issue', 'Tarea', 'Sin código'].map(v => `<option value="${v}" ${v === AN.tipo ? 'selected' : ''}>${tipoLbl(v)}</option>`).join('')}</select></div>
       <div class="fld"><label>${t('status')}</label><select id="anE"><option value="">${t('all')}</option><option value="Pendiente" ${AN.est === 'Pendiente' ? 'selected' : ''}>${t('pend')}</option><option value="Cerrado" ${AN.est === 'Cerrado' ? 'selected' : ''}>${t('closed')}</option></select></div>
       <div class="fld"><label>${t('channel')}</label><select id="anCa"><option value="">${t('all')}</option>${uniq('canal').map(v => `<option ${v === AN.canal ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
       <div class="fld q"><label>${t('search')}</label><input type="search" id="anQ" value="${esc(AN.q)}"></div>
       <button class="btn" id="anX" type="button" title="${esc(t('clearT'))}">${ico('refresh', 'sm')}${t('clear')}</button>
     </div>
+    ${AN.opModo === 'cerr' ? `<div class="banner" style="margin:0 0 12px">${ico('info')}<div>${esc(t('cerrNote'))}</div></div>` : ''}
     <div class="kpis" id="anK"></div>
     <div class="grid">
       <article class="card span-12"><div class="card-h"><div><h3>${t('c1t')}</h3><div class="d">${t('c1d')}</div></div></div><div class="card-b"><div class="cv tall"><canvas id="cMesCliente"></canvas></div></div></article>
@@ -2943,7 +2998,8 @@ function viewAnalitica(root) {
   $('#anD').onchange = e => dch('desde', e.target.value); $('#anH').onchange = e => dch('hasta', e.target.value);
   [['anC', 'cli'], ['anO', 'op'], ['anT', 'tipo'], ['anE', 'est'], ['anCa', 'canal']].forEach(([id, k]) => $('#' + id).onchange = e => { AN[k] = e.target.value; rer(); });
   $('#anQ').oninput = debounce(e => { AN.q = e.target.value; rer(); });
-  $('#anX').onclick = () => { Object.assign(AN, { rng: '6m', cli: '', op: '', tipo: '', est: '', canal: '', q: '', gran: 'auto', ttr: 'plataforma' }); [AN.desde, AN.hasta] = rangeFrom('6m'); route(S.route); };
+  $('#anOm').onclick = e => { const b = e.target.closest('[data-m]'); if (!b || b.dataset.m === AN.opModo) return; AN.opModo = b.dataset.m; AN.op = ''; if (AN.opModo === 'cerr') AN.est = ''; route(S.route); };
+  $('#anX').onclick = () => { Object.assign(AN, { opModo: 'asig', rng: '6m', cli: '', op: '', tipo: '', est: '', canal: '', q: '', gran: 'auto', ttr: 'plataforma' }); [AN.desde, AN.hasta] = rangeFrom('6m'); route(S.route); };
   $('#granCtl').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { AN.gran = b.dataset.g; rer(); } };
   $('#ttrCtl').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { AN.ttr = b.dataset.k; rer(); } };
   $('#tOld').onclick = e => { const r = e.target.closest('[data-open]'); if (r && !e.target.closest('a')) openTask(+r.dataset.open); };
@@ -2951,11 +3007,13 @@ function viewAnalitica(root) {
   $('#heat').addEventListener('mousemove', e => { const c = e.target.closest('.c'); if (!c) { tip.hidden = true; return; } tip.textContent = c.dataset.t; tip.hidden = false; tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY - 34) + 'px'; });
   $('#heat').addEventListener('mouseleave', () => tip.hidden = true);
 
-  const baseF = o => (!AN.cli || (AN.cli === '__jug' ? esJugadon(o.plataforma) : o.plataforma === AN.cli)) && (!AN.op || o.operador === AN.op) && (!AN.tipo || o.tipo === AN.tipo) && (!AN.est || o.estado === AN.est) && (!AN.canal || o.canal === AN.canal) && (!AN.q || norm(AN.q).split(' ').filter(Boolean).every(x => o._q.includes(x)));
+  const baseF = o => (!AN.cli || (AN.cli === '__jug' ? esJugadon(o.plataforma) : o.plataforma === AN.cli)) && (!AN.op || (AN.opModo === 'cerr' ? o.cerro : o.operador) === AN.op) && (!AN.tipo || o.tipo === AN.tipo) && (!AN.est || o.estado === AN.est) && (!AN.canal || o.canal === AN.canal) && (!AN.q || norm(AN.q).split(' ').filter(Boolean).every(x => o._q.includes(x)));
   const inR = d => inRange(d, AN.desde, AN.hasta);
   function paint() {
     RAW = buildRaw();
-    const F = RAW.filter(o => baseF(o) && inR(o.fechaD));
+    // «Cerrado por»: solo tasks cerrados, por fecha de cierre, y los gráficos por operador muestran a quien cerró
+    const F = AN.opModo === 'cerr' ? RAW.filter(o => o.resuelto && baseF(o) && inR(o.fresD)).map(o => ({ ...o, operador: o.cerro }))
+      : RAW.filter(o => baseF(o) && inR(o.fechaD));
     const n = F.length, ok = F.filter(o => o.resuelto).length, pe = n - ok;
     const iss = F.filter(o => o.tipo === 'Issue').length, tar = F.filter(o => o.tipo === 'Tarea').length;
     const med = median(F.map(o => o.horas).filter(h => h != null));
@@ -3056,12 +3114,12 @@ function paintTurnoBtn() {
 }
 setInterval(() => { if (S.me) paintTurnoBtn(); }, 30000);
 
-async function iniciarTurno() {
-  if (turnoActivo()) return toast('Ya tienes un turno abierto');
+async function iniciarTurno(recordatorio = false) {
+  if (turnoActivo()) return recordatorio ? null : toast('Ya tienes un turno abierto');
   const p = pendNow(S.me.alias);
   const ok = await modal({
-    title: 'Iniciar turno', ok: 'Iniciar turno',
-    body: `<p style="margin:6px 0 14px;color:var(--fg-2)">Se registrará la hora de inicio y la foto de pendientes con la que arrancas. Al finalizar verás el resumen de lo gestionado.</p>
+    title: recordatorio ? '¿Inicias tu turno?' : 'Iniciar turno', ok: 'Iniciar turno', cancel: recordatorio ? 'Ahora no' : 'Cancelar',
+    body: `<p style="margin:6px 0 14px;color:var(--fg-2)">${recordatorio ? 'Todavía no has iniciado tu turno. ' : ''}Se registrará la hora de inicio y la foto de pendientes con la que arrancas. Al finalizar verás el resumen de lo gestionado.</p>
       <div class="kpis">${kpi('Mis pendientes', p.mios, `asignados a ${esc(S.me.alias)}`, 'var(--gold)')}${kpi('Pendientes del equipo', p.eq, 'tasks sin resolver', 'var(--warn)')}</div>`,
   });
   if (!ok) return;
@@ -3070,6 +3128,63 @@ async function iniciarTurno() {
     upsertLocal('turnos', r); paintTurnoBtn(); CUR.paint && CUR.paint();
     toast(`Turno iniciado a las ${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`);
   } catch (e) { toastErr(/turnos_abierto|Ya tienes/.test(e.message) ? new Error('Ya tienes un turno abierto (quizá en otra pestaña). Recarga la página.') : e); }
+}
+
+/* ---------- recordatorios de turno ---------- */
+// Horas de turno: catálogo «Horas de turno» → «Todos = 8» y excepciones por alias «Yessica = 6»
+const RX_HORAS = /^\s*(.+?)\s*[=:]\s*(\d{1,2}(?:[.,]\d+)?)\s*h?\s*$/i;
+function horasValidas(v) { const m = String(v).match(RX_HORAS); const h = m ? +m[2].replace(',', '.') : NaN; return h >= 1 && h <= 24; }
+function horasTurno(p = S.me) {
+  let def = null, propia = null;
+  (S.cat || []).filter(c => c.tipo === 'horas_turno' && c.activo !== false).forEach(c => {
+    const m = String(c.valor).match(RX_HORAS); if (!m) return;
+    const k = norm(m[1]), h = +m[2].replace(',', '.'); if (!(h >= 1 && h <= 24)) return;
+    if (['todos', 'todas', 'general', 'equipo', 'tutti'].includes(k)) def = h;
+    else if (p && [p.alias, p.nombre, (p.nombre || '').split(' ')[0]].some(x => x && norm(x) === k)) propia = h;
+  });
+  return propia ?? def ?? 8;
+}
+const REC = { t: null };
+const REC_INICIO_MS = 2 * 60 * 1000;
+const recKey = k => `desk_rec_${k}_${S.me?.id}`;
+const ssGet = k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
+const hayVentana = () => !!document.querySelector('.modal') || (drawerState && drawerState.dirty);
+function iniciarRecordatorios() {
+  clearTimeout(REC.t);
+  // 2 minutos después de entrar, una sola vez por sesión, solo si no hay turno abierto
+  const recordar = async () => {
+    if (!S.me || turnoActivo() || ssGet(recKey('inicio'))) return;
+    if (hayVentana()) { REC.t = setTimeout(recordar, 60000); return; }   // hay algo abierto: espera un minuto
+    ssSet(recKey('inicio'), '1');
+    avisoNavegador('¿Inicias tu turno?', 'Todavía no has iniciado tu turno en el Desk.');
+    await iniciarTurno(true);
+  };
+  REC.t = setTimeout(recordar, REC_INICIO_MS);
+}
+async function revisarFinTurno() {
+  const t = S.me && turnoActivo(); if (!t) return;
+  const h = horasTurno(), trans = Date.now() - toD(t.inicio);
+  if (trans < h * 36e5) return;
+  const k = recKey('fin_' + t.id), hasta = +(ssGet(k) || 0);
+  if (Date.now() < hasta || hayVentana()) return;
+  ssSet(k, String(Date.now() + 30 * 60000));   // si no responde, vuelve a preguntar en 30 min
+  avisoNavegador('¿Finalizas tu turno?', `Llevas ${durTxt(t.inicio)} en turno.`);
+  const ok = await modal({
+    title: `Llevas ${durTxt(t.inicio)} en turno`, ok: 'Finalizar turno', cancel: 'Recordarme en 30 min',
+    body: `<p class="nt" style="margin:6px 0 4px;color:var(--fg-2)">${LANG === 'it' ? `Il tuo turno è configurato su <b>${h} ore</b>. Se hai finito, chiudilo per generare il riepilogo di quanto gestito.` : `Tu turno está configurado en <b>${h} horas</b>. Si ya terminaste, finalízalo para generar el resumen de lo gestionado.`}</p>`,
+  });
+  if (ok && turnoActivo()) abrirResumen(turnoActivo(), 'fin');
+}
+setInterval(revisarFinTurno, 60000);
+function avisoNavegador(titulo, cuerpo) {
+  try { if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification(tr(titulo), { body: tr(cuerpo), tag: 'desk-turno' }); } catch (e) {}
+}
+// Al copiar o descargar el Reporte de pendientes con un turno abierto: solo un recordatorio, no bloquea
+function recordarTurnoAbierto() {
+  const t = turnoActivo(); if (!t) return;
+  const hh = toD(t.inicio);
+  toast(`Tienes un turno abierto desde las ${pad(hh.getHours())}:${pad(hh.getMinutes())}: recuerda finalizarlo antes de salir`, { ms: 9000, action: { label: 'Finalizar turno', fn: () => abrirResumen(turnoActivo(), 'fin') } });
 }
 
 /* ---------- cálculo del resumen ---------- */
@@ -3126,6 +3241,7 @@ function turnoCardHTML(R, notas) {
   const bal = d === 0 ? '= sin cambio' : d < 0 ? `▼ ${-d} menos` : `▲ ${d} más`;
   const lastCom = r => r.observaciones || r.respuesta || '';
   const hm = v => { const x = toD(v); return x ? `${pad(x.getHours())}:${pad(x.getMinutes())}` : ''; };
+  const tr0 = r => `<tr class="clk" data-open="${r.id}" title="Abrir task">`;
   const code = r => `<td class="code">${esc(r.ticket || '—')}${r.task ? `<br><span style="color:#7a877f">${esc(r.task)}</span>` : ''}</td>`;
   const table = (title, n, head, rows) => `<div class="tscroll"><h4>${title} (${n})</h4>${n ? `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` : '<div style="color:#7a877f;font-size:13px">Ninguno en este turno.</div>'}</div>`;
   const ageC = dd => dd > 7 ? 'background:#fbe0dc;color:#b3261e' : dd > 2 ? 'background:#fdebd3;color:#a15a00' : 'background:#eef2ec;color:#4a584f';
@@ -3149,12 +3265,12 @@ function turnoCardHTML(R, notas) {
     <div class="rf"><span>Desk Centralizado Web · Sirplay</span><span>Generado ${fmtDT(new Date())}</span></div>
     </div>
     <div class="rb rdet"><div class="det-note">${ico('info', 'sm')}Detalle informativo · no se incluye en la imagen (sí en Excel y Texto)</div>
-      ${table('Tasks nuevos', R.tk.nuevos.length, ['Ticket / Task', 'Plataforma', 'Título', 'Hora', 'Estado'], R.tk.nuevos.map(r => `<tr>${code(r)}<td>${esc(cliName(r.cliente_id))}</td><td>${esc(r.titulo || '')}</td><td class="n">${hm(r.fecha)}</td><td>${r.resuelto ? '<b style="color:#0a6b0a">Resuelto</b>' : '<span style="color:#a15a00">Pendiente</span>'}</td></tr>`).join(''))}
-      ${table('Atendidos / comentados', R.tk.atendidos.length, ['Ticket / Task', 'Plataforma', 'Título', 'Comentario / respuesta', 'Asignado a', 'Hora'], R.tk.atendidos.map(({ r, h }) => { const c = lastCom(r); return `<tr>${code(r)}<td>${esc(cliName(r.cliente_id))}</td><td>${esc(r.titulo || '')}</td><td>${esc(c.length > 160 ? c.slice(0, 160) + '…' : c) || '<span style="color:#a3aaa5">—</span>'}</td><td>${r.operador && r.operador !== R.alias ? `<span style="background:#e7effb;color:#1d64b8;border-radius:5px;padding:1px 6px;font-size:12px;font-weight:600">${esc(r.operador)}</span>` : 'mío'}</td><td class="n">${hm(h.fecha)}</td></tr>`; }).join(''))}
-      ${R.otros.length ? table('Mis tasks movidos por otras personas', R.otros.length, ['Ticket / Task', 'Plataforma', 'Título', 'Quién y qué hizo', 'Estado'], R.otros.map(({ r, acc }) => `<tr>${code(r)}<td>${esc(cliName(r.cliente_id))}</td><td>${esc(r.titulo || '')}</td><td>${acc.map(a => `<div><b>${esc(a.quien)}</b> ${a.acc} · ${hm(a.fecha)}</div>`).join('')}</td><td>${r.resuelto ? '<b style="color:#0a6b0a">Resuelto</b>' : '<span style="color:#a15a00">Pendiente</span>'}</td></tr>`).join('')) : ''}
-      ${table('Cerrados', R.tk.cerrados.length, ['Ticket / Task', 'Plataforma', 'Título', 'Respuesta', 'Hora'], R.tk.cerrados.map(r => `<tr>${code(r)}<td>${esc(cliName(r.cliente_id))}</td><td>${esc(r.titulo || '')}</td><td>${esc((r.respuesta || '').slice(0, 140))}</td><td class="n">${hm(r.fecha_resolucion)}</td></tr>`).join(''))}
+      ${table('Tasks nuevos', R.tk.nuevos.length, ['Ticket / Task', 'Plataforma', 'Título', 'Hora', 'Estado'], R.tk.nuevos.map(r => `${tr0(r)}${code(r)}<td>${esc(cliName(r.cliente_id))}</td><td>${esc(r.titulo || '')}</td><td class="n">${hm(r.fecha)}</td><td>${r.resuelto ? '<b style="color:#0a6b0a">Resuelto</b>' : '<span style="color:#a15a00">Pendiente</span>'}</td></tr>`).join(''))}
+      ${table('Atendidos / comentados', R.tk.atendidos.length, ['Ticket / Task', 'Plataforma', 'Título', 'Comentario / respuesta', 'Asignado a', 'Hora'], R.tk.atendidos.map(({ r, h }) => { const c = lastCom(r); return `${tr0(r)}${code(r)}<td>${esc(cliName(r.cliente_id))}</td><td>${esc(r.titulo || '')}</td><td>${esc(c.length > 160 ? c.slice(0, 160) + '…' : c) || '<span style="color:#a3aaa5">—</span>'}</td><td>${r.operador && r.operador !== R.alias ? `<span style="background:#e7effb;color:#1d64b8;border-radius:5px;padding:1px 6px;font-size:12px;font-weight:600">${esc(r.operador)}</span>` : 'mío'}</td><td class="n">${hm(h.fecha)}</td></tr>`; }).join(''))}
+      ${R.otros.length ? table('Mis tasks movidos por otras personas', R.otros.length, ['Ticket / Task', 'Plataforma', 'Título', 'Quién y qué hizo', 'Estado'], R.otros.map(({ r, acc }) => `${tr0(r)}${code(r)}<td>${esc(cliName(r.cliente_id))}</td><td>${esc(r.titulo || '')}</td><td>${acc.map(a => `<div><b>${esc(a.quien)}</b> ${a.acc} · ${hm(a.fecha)}</div>`).join('')}</td><td>${r.resuelto ? '<b style="color:#0a6b0a">Resuelto</b>' : '<span style="color:#a15a00">Pendiente</span>'}</td></tr>`).join('')) : ''}
+      ${table('Cerrados', R.tk.cerrados.length, ['Ticket / Task', 'Plataforma', 'Título', 'Respuesta', 'Hora'], R.tk.cerrados.map(r => `${tr0(r)}${code(r)}<td>${esc(cliName(r.cliente_id))}</td><td>${esc(r.titulo || '')}</td><td>${esc((r.respuesta || '').slice(0, 140))}</td><td class="n">${hm(r.fecha_resolucion)}</td></tr>`).join(''))}
       ${R.tp.nuevos.length + R.tp.cerrados.length + R.tp.atendidos.length ? table('Tickets a proveedor gestionados', new Set([...R.tp.nuevos, ...R.tp.cerrados, ...R.tp.atendidos.map(x => x.r)]).size, ['Ticket', 'Plataforma', 'Proveedor', 'Asunto', 'Estado'], [...new Set([...R.tp.nuevos, ...R.tp.cerrados, ...R.tp.atendidos.map(x => x.r)])].map(r => `<tr><td class="code">${esc(r.ticket || '—')}</td><td>${esc(cliName(r.cliente_id))}</td><td>${esc(r.proveedor || '')}</td><td>${esc(r.titulo || '')}</td><td>${esc(r.estado)}</td></tr>`).join('')) : ''}
-      ${R.abierto ? table(`Mis pendientes al cierre`, R.misPend.length, ['Ticket / Task', 'Plataforma', 'Título', 'Días', 'Revisado en el turno'], R.misPend.map(r => { const dd = Math.floor(daysAgo(r.fecha)); return `<tr>${code(r)}<td>${esc(cliName(r.cliente_id))}</td><td>${esc(r.titulo || '')}</td><td class="n"><span class="age" style="${ageC(dd)}">${dd}</span></td><td class="n">${R.inW(r.fecha_revision) ? '<b style="color:#1d64b8">✓</b>' : '—'}</td></tr>`; }).join('')) : ''}
+      ${R.abierto ? table(`Mis pendientes al cierre`, R.misPend.length, ['Ticket / Task', 'Plataforma', 'Título', 'Días', 'Revisado en el turno'], R.misPend.map(r => { const dd = Math.floor(daysAgo(r.fecha)); return `${tr0(r)}${code(r)}<td>${esc(cliName(r.cliente_id))}</td><td>${esc(r.titulo || '')}</td><td class="n"><span class="age" style="${ageC(dd)}">${dd}</span></td><td class="n">${R.inW(r.fecha_revision) ? '<b style="color:#1d64b8">✓</b>' : '—'}</td></tr>`; }).join('')) : ''}
     </div>`;
 }
 function turnoTexto(R, notas) {
@@ -3211,6 +3327,13 @@ async function abrirResumen(tu, modo = 'ver') {
   $('#tuPng', d).onclick = e => captureEl($('#turnoCap', d), `turno_${R.alias}_${stamp(R.desde)}`, 'png', e.currentTarget);
   $('#tuCopy', d).onclick = e => captureEl($('#turnoCap', d), `turno_${R.alias}_${stamp(R.desde)}`, 'copy', e.currentTarget);
   $('[data-close2]', d).onclick = () => closeDrawer();
+  // abrir un task desde el detalle; al cerrarlo se vuelve a este resumen (con las notas escritas)
+  body.addEventListener('click', e => {
+    const r = e.target.closest('tr[data-open]'); if (!r) return;
+    const volver = { ...tu, notas: notas() || tu.notas };
+    openTask(+r.dataset.open);
+    if (drawerState) drawerState.onClosed = () => abrirResumen(volver, modo);
+  });
   const cerrar = async salir => {
     const p = pendNow(R.alias);
     const patch = { fin: new Date().toISOString(), pend_fin: p.eq, pend_fin_mios: p.mios, resumen: resumenJSON(R), notas: notas() || null };
@@ -3391,7 +3514,8 @@ function calcMes(periodo, sesiones = []) {
   const dias = Math.round((Z - A) / 864e5); const porDia = Array.from({ length: dias }, (_, i) => ({ d: i + 1, c: 0, r: 0 }));
   creados.forEach(t => porDia[toD(t.fecha).getDate() - 1].c++); res.forEach(t => porDia[toD(t.fecha_resolucion).getDate() - 1].r++);
   const cnt = (arr, f) => { const mm = new Map(); arr.forEach(r => { const k = f(r); mm.set(k, (mm.get(k) || 0) + 1); }); return [...mm.entries()].sort((a, b) => b[1] - a[1]); };
-  const opC = new Map(cnt(creados, t => t.operador || '—')), opR = new Map(cnt(res, t => aliasOf(t.resuelto_por) || t.operador || '—'));
+  const opC = new Map(cnt(creados, t => t.operador || '—')), opR = new Map(cnt(res.filter(t => aliasOf(t.resuelto_por)), t => aliasOf(t.resuelto_por)));   // solo cierres con autor registrado (la Sheet no lo guardaba)
+  const sinAutor = res.filter(t => !aliasOf(t.resuelto_por)).length;
   const ops = [...new Set([...opC.keys(), ...opR.keys()])].sort((a, b) => ((opC.get(b) || 0) + (opR.get(b) || 0)) - ((opC.get(a) || 0) + (opR.get(a) || 0))).slice(0, 10);
   const tps = S.tp.filter(t => inR(t.fecha, A, Z)), re = S.reemb.filter(r => inR(r.fecha, A, Z)), tu = S.turnos.filter(t => inR(t.inicio, A, Z));
   const hT = new Map(); tu.forEach(t => { const k = t.alias || aliasOf(t.usuario); const v = hT.get(k) || { n: 0, h: 0 }; v.n++; if (t.fin) v.h += (toD(t.fin) - toD(t.inicio)) / 36e5; hT.set(k, v); });
@@ -3404,7 +3528,7 @@ function calcMes(periodo, sesiones = []) {
   const conexion = [...con.entries()].sort((a, b) => b[1].c - a[1].c || b[1].t - a[1].t);
   return {
     porHora, conexion, simulada: sesiones.some(s => s.simulada),
-    A, Z, creados, res, pendCierre, med, porDia, ops, opC, opR,
+    A, Z, creados, res, pendCierre, med, porDia, ops, opC, opR, sinAutor,
     prevC: S.tasks.filter(t => inR(t.fecha, PA, A)).length, prevR: S.tasks.filter(t => t.resuelto && inR(t.fecha_resolucion, PA, A)).length,
     issues: creados.filter(t => tipoTask(t.task, t.link) === 'Issue').length, tareas: creados.filter(t => tipoTask(t.task, t.link) === 'Tarea').length,
     topCli: cnt(creados, t => cliName(t.cliente_id) || '(sin cliente)').slice(0, 10), canales: cnt(creados, t => t.canal || '—'),
@@ -3438,8 +3562,15 @@ function resumenMes(R, periodo, lang = LANG) {
     L.push(it ? `L’ora con più ingressi è stata dalle ${pad(h)}:00 alle ${pad(h + 1)}:00 (${max} task). Per fascia, ${ART(fr[0][0])} ha concentrato il ${pct(fr[0][1], c)}% delle segnalazioni, ${ART(fr[1][0])} il ${pct(fr[1][1], c)}% e ${ART(fr[2][0])} il ${pct(fr[2][1], c)}%.`
       : `La hora con más ingresos fue de ${pad(h)}:00 a ${pad(h + 1)}:00 (${max} tasks). Por franja, la ${fr[0][0]} concentró el ${pct(fr[0][1], c)}% de las incidencias, la ${fr[1][0]} el ${pct(fr[1][1], c)}% y la ${fr[2][0]} el ${pct(fr[2][1], c)}%.`);
   }
-  const cer = R.ops.map(o => [o, R.opR.get(o) || 0]).sort((a, b) => b[1] - a[1]);
-  if (cer[0] && cer[0][1]) L.push(it ? `Chi ha chiuso più task è stato ${cer[0][0]} (${cer[0][1]})${cer[1] && cer[1][1] ? `, seguito da ${cer[1][0]} (${cer[1][1]})` : ''}.` : `Quien más tasks cerró fue ${cer[0][0]} (${cer[0][1]})${cer[1] && cer[1][1] ? `, seguido de ${cer[1][0]} (${cer[1][1]})` : ''}.`);
+  // Registro (quién abrió) y Resolución (quién cerró), por separado
+  const abr = [...R.opC.entries()].filter(([k]) => k !== '—').sort((a, b) => b[1] - a[1]);
+  if (abr[0]) L.push(it ? `Nella registrazione è in testa ${abr[0][0]} con ${abr[0][1]} task (${pct(abr[0][1], c)}% del mese)${abr[1] ? `, davanti a ${abr[1][0]} (${abr[1][1]})` : ''}.`
+    : `En registro lidera ${abr[0][0]} con ${abr[0][1]} tasks (${pct(abr[0][1], c)}% del mes)${abr[1] ? `, por delante de ${abr[1][0]} (${abr[1][1]})` : ''}.`);
+  const cer = [...R.opR.entries()].sort((a, b) => b[1] - a[1]), conAutor = cer.reduce((x, y) => x + y[1], 0);
+  if (cer[0]) L.push((it ? `Nella risoluzione è in testa ${cer[0][0]} con ${cer[0][1]} chiusure (${pct(cer[0][1], conAutor)}% dei chiusi)${cer[1] ? `, davanti a ${cer[1][0]} (${cer[1][1]})` : ''}.`
+    : `En resolución lidera ${cer[0][0]} con ${cer[0][1]} cierres (${pct(cer[0][1], conAutor)}% de los cerrados)${cer[1] ? `, por delante de ${cer[1][0]} (${cer[1][1]})` : ''}.`)
+    + (R.sinAutor ? (it ? ` Altre ${R.sinAutor} chiusure non hanno l’autore registrato (dati della Sheet).` : ` Otros ${R.sinAutor} cierres no tienen autor registrado (datos de la Sheet).`) : ''));
+  else if (R.res.length) L.push(it ? 'Chi ha chiuso ogni task viene registrato da quando il team lavora nel Desk; questo mese non ci sono chiusure con questo dato.' : 'Quién cerró cada task se registra desde que el equipo trabaja en el Desk; este mes no hay cierres con ese dato.');
   if (R.conexion.length) { const tot = R.conexion.reduce((s, x) => s + x[1].c, 0); const top = R.conexion[0]; if (tot > 0) L.push(it ? `Il team ha accumulato ${tot.toFixed(0)} ore di connessione al Desk; ${top[0]} è stato connesso più a lungo (${top[1].c.toFixed(1)} h in ${top[1].n} sessioni).` : `El equipo acumuló ${tot.toFixed(0)} horas conectado al Desk; ${top[0]} fue quien más tiempo estuvo conectado (${top[1].c.toFixed(1)} h en ${top[1].n} sesiones).`); }
   if (R.tps.length) {
     const pend = R.tpPend ? (it ? `${R.tpPend} ${R.tpPend === 1 ? 'è ancora in sospeso' : 'sono ancora in sospeso'}` : `${R.tpPend} ${R.tpPend === 1 ? 'sigue pendiente' : 'siguen pendientes'}`) : (it ? 'sono tutti risolti' : 'todos están resueltos');
@@ -3483,7 +3614,7 @@ function viewMensual(root) {
           ${box('#7a877f', 'Turnos', R.turnos.length, `${R.turnosOp.reduce((s, x) => s + x[1].h, 0).toFixed(1)} h registradas`, 'Turnos registrados con Inicio / Fin de turno.')}</div>
         <div><h4>Ingresados vs. resueltos por día</h4><div class="cv" style="height:250px"><canvas id="msLine"></canvas></div></div>
         <div class="two"><div><h4>Clientes con más tasks</h4><div class="cv" style="height:${Math.max(180, 26 * R.topCli.length + 40)}px"><canvas id="msCli"></canvas></div></div>
-          <div><h4>Por operador ${tip('Azul: tasks asignados a esa persona. Verde: tasks que esa persona cerró, aunque estuvieran asignados a otro.')}</h4><div class="cv" style="height:${Math.max(180, 26 * R.ops.length + 60)}px"><canvas id="msOps"></canvas></div></div></div>
+          <div><h4>Por operador ${tip('Azul: tasks asignados a esa persona. Verde: tasks que esa persona cerró, aunque estuvieran asignados a otro (solo cierres hechos en el Desk; la Sheet no registraba quién cerraba).')}</h4><div class="cv" style="height:${Math.max(180, 26 * R.ops.length + 60)}px"><canvas id="msOps"></canvas></div></div></div>
         <div class="two"><div><h4>Canal de ingreso</h4><div class="cv" style="height:220px"><canvas id="msCan"></canvas></div></div>
           <div><h4>Tickets a proveedor</h4>${R.prov.length ? `<div class="cv" style="height:${Math.max(160, 26 * R.prov.length + 40)}px"><canvas id="msProv"></canvas></div>` : '<div style="color:#7a877f;font-size:13px">Sin tickets en el mes.</div>'}</div></div>
         <div class="two"><div><h4>¿A qué hora ingresan las incidencias? ${tip('Tasks ingresados en el mes según la hora en que se registraron (hora de Lima). Los colores marcan la franja: madrugada, mañana, tarde y noche.')}</h4><div class="cv" style="height:250px"><canvas id="msHora"></canvas></div>
@@ -3687,11 +3818,13 @@ function viewCatalogos(root) {
       const v = { valor: $('[name=valor]', tr).value.trim(), orden: +$('[name=orden]', tr).value || 0, activo: $('[name=activo]', tr).checked };
       if (CT.tipo === 'canal') { v.prefijo = $('[name=prefijo]', tr).value.trim().toUpperCase() || null; v.genera_ticket = $('[name=genera_ticket]', tr).checked; }
       if (!v.valor) return toast('El valor no puede quedar vacío', { err: true });
+      if (CT.tipo === 'horas_turno' && !horasValidas(v.valor)) return toast('Formato: «Todos = 8» o «Alias = 6» (entre 1 y 24 horas)', { err: true });
       const pt = diff(o, v); if (!Object.keys(pt).length) return toast('Sin cambios');
       try { const r = await API.update('catalogos', id, pt); upsertLocal('catalogos', r); paint(); toast('Guardado'); } catch (er) { toastErr(er); }
     }
     if (add) {
       const val = $('#ctNew').value.trim(); if (!val) return;
+      if (CT.tipo === 'horas_turno' && !horasValidas(val)) return toast('Formato: «Todos = 8» o «Alias = 6» (entre 1 y 24 horas)', { err: true });
       const row = { tipo: CT.tipo, valor: val, orden: S.cat.filter(c => c.tipo === CT.tipo).length + 1, activo: true };
       if (CT.tipo === 'canal') { row.genera_ticket = true; row.prefijo = val.slice(0, 3).toUpperCase(); }
       try { const r = await API.insert('catalogos', row); upsertLocal('catalogos', r); paint(); toast('Agregado'); } catch (er) { toastErr(er); }
@@ -3705,8 +3838,9 @@ function viewCatalogos(root) {
         ${isC ? `<td><input class="inp mono" name="prefijo" value="${esc(c.prefijo || '')}" style="width:90px" ${c.genera_ticket ? '' : 'disabled'}></td><td><label class="switch"><input type="checkbox" name="genera_ticket" ${c.genera_ticket ? 'checked' : ''}></label></td>` : ''}
         <td><input class="inp" name="orden" type="number" value="${c.orden}" style="width:70px"></td><td><label class="switch"><input type="checkbox" name="activo" ${c.activo ? 'checked' : ''}></label></td>
         <td><button class="btn sm" data-save="${c.id}">${ico('check', 'sm')}Guardar</button></td></tr>`).join('')}
-      <tr><td colspan="${isC ? 6 : 4}"><div style="display:flex;gap:8px;margin-top:6px"><input class="inp" id="ctNew" placeholder="Nuevo valor…" style="max-width:280px"><button class="btn pri" id="ctAdd">${ico('plus', 'sm')}Agregar</button></div></td></tr>
+      <tr><td colspan="${isC ? 6 : 4}"><div style="display:flex;gap:8px;margin-top:6px"><input class="inp" id="ctNew" placeholder="${CT.tipo === 'horas_turno' ? 'Ej.: Yessica = 6' : 'Nuevo valor…'}" style="max-width:280px"><button class="btn pri" id="ctAdd">${ico('plus', 'sm')}Agregar</button></div></td></tr>
       </tbody></table>
+      ${CT.tipo === 'horas_turno' ? `<p class="muted nt" style="font-size:12.5px;margin:12px 0 0">${LANG === 'it' ? 'Durata del turno per il promemoria «Chiudi il turno?». Scrivi <b>Todos = 8</b> per il team e aggiungi una riga per ogni persona con orario diverso, usando il suo alias: <b>Yessica = 6</b>. Il promemoria appare allo scadere di quelle ore dall’inizio del turno e si può rimandare di 30 minuti.' : 'Duración del turno para el recordatorio «¿Finalizas tu turno?». Escribe <b>Todos = 8</b> para el equipo y agrega una fila por persona con horario distinto, usando su alias: <b>Yessica = 6</b>. El recordatorio sale al cumplirse esas horas desde el inicio del turno y se puede posponer 30 minutos.'}${S.perfiles.length ? ` ${LANG === 'it' ? 'Oggi' : 'Hoy'}: ${S.perfiles.filter(p => p.activo !== false).map(p => `${esc(p.alias)} ${horasTurno(p)} h`).join(' · ')}.` : ''}</p>` : ''}
       ${isC ? '<p class="muted" style="font-size:12.5px;margin:12px 0 0">Ticket automático: al elegir el canal se genera PREFIJO-### correlativo (WHA-101). Desactívalo para canales cuyo número viene de otro sistema (Zoho Desk).</p>' : ''}</div></div>`;
     $$('#ctB [name=genera_ticket]').forEach(sw => sw.onchange = () => { sw.closest('tr').querySelector('[name=prefijo]').disabled = !sw.checked; });
   }
