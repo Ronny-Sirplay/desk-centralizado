@@ -643,6 +643,108 @@ mark{background:var(--gold-soft);color:inherit;padding:0 1px;border-radius:2px}
 .fld label .seg.sm{margin-left:6px;vertical-align:middle}
 .seg.sm button{padding:1px 8px;font-size:10.5px;text-transform:none;letter-spacing:0;line-height:1.6}
 
+/* =================== CALENDARIO =================== */
+.ico.xs{width:12px;height:12px;vertical-align:-1px}
+.av.xs{width:18px;height:18px;font-size:9px}
+.cal-card{padding:0;overflow:hidden}
+.cal-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+.cal-nav{display:flex;align-items:center;gap:6px}
+.cal-nav h3{margin:0 0 0 8px;font-size:17px;font-weight:700;white-space:nowrap}
+.cal-filtros{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line-soft)}
+.cal-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.cal-chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.cal-chip.off{opacity:.45;background:var(--surface-2)}
+.cal-chip.cc{padding:2px 8px;font-size:11.5px}
+.cal-sep{width:1px;height:18px;background:var(--line);margin:0 4px}
+.cal-body{position:relative}
+.cal-week{display:grid;grid-template-columns:1fr;--gut:132px}
+.cal-head,.cal-allday,.cal-grid{display:grid;grid-template-columns:var(--gut) repeat(var(--n),minmax(0,1fr))}
+.cal-head{border-bottom:1px solid var(--line-soft);background:var(--surface)}
+.cal-gut-h{display:flex;align-items:flex-end;justify-content:flex-end;gap:0;padding:6px 6px;font-size:10.5px;color:var(--fg-3);font-weight:700;letter-spacing:.04em}
+.cal-gut-h .z,.cal-gut-row .z{width:40px;text-align:right;padding-right:4px}
+.cal-gut-h .lima,.cal-gut-row .lima{width:44px;color:var(--fg);font-weight:700}
+.cal-gut-h.lbl{align-items:center;font-weight:600;text-transform:none;letter-spacing:0;font-size:11px}
+.cal-dh{text-align:center;padding:8px 4px;border-left:1px solid var(--line-soft);cursor:pointer}
+.cal-dh .dn{display:block;font-size:11.5px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.05em}
+.cal-dh .dd{font-size:20px;font-weight:600}
+.cal-dh.hoy .dd{color:#fff;background:var(--brand);border-radius:999px;padding:0 9px}
+.cal-allday{border-bottom:1px solid var(--line);min-height:30px}
+.cal-ad{border-left:1px solid var(--line-soft);padding:3px;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-height:28px}
+.cal-chipev{background:color-mix(in srgb,var(--c) 16%,var(--surface));border-left:3px solid var(--c);border-radius:4px;padding:2px 6px;font-size:11.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg)}
+.cal-chipev.reg{opacity:.7;font-style:italic}
+.cal-scroll{max-height:min(66vh,620px);overflow-y:auto;position:relative}
+.cal-gut-row{height:46px;display:flex;justify-content:flex-end;align-items:flex-start;font-size:11px;color:var(--fg-3);border-top:1px solid var(--line-soft);padding-top:2px;padding-right:6px;font-variant-numeric:tabular-nums}
+.cal-col{position:relative;border-left:1px solid var(--line-soft)}
+.cal-col.hoy{background:color-mix(in srgb,var(--brand) 3%,transparent)}
+.cal-slot{height:46px;border-top:1px solid var(--line-soft);cursor:pointer}
+.cal-slot:hover{background:color-mix(in srgb,var(--brand) 6%,transparent)}
+.cal-ev{position:absolute;background:color-mix(in srgb,var(--c) 18%,var(--surface));border-left:3px solid var(--c);border-radius:5px;padding:2px 6px;font-size:11.5px;overflow:hidden;cursor:pointer;color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.06);z-index:2}
+.cal-ev b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-ev span{color:var(--fg-2);font-size:11px}
+.cal-ev:hover,.cal-chipev:hover,.cal-mev:hover{filter:brightness(.97);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.cal-now{position:absolute;left:0;right:0;height:2px;background:#d64545;z-index:3}
+.cal-now::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#d64545}
+.cal-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-mh{padding:8px;text-align:center;font-size:11.5px;font-weight:700;color:var(--fg-3);text-transform:uppercase;border-bottom:1px solid var(--line-soft)}
+.cal-mc{min-height:104px;border-left:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:4px;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-width:0}
+.cal-mc.fuera{background:var(--surface-2);opacity:.7}
+.cal-mn{font-size:12.5px;font-weight:600;padding:1px 4px;align-self:flex-start}
+.cal-mc.hoy .cal-mn{background:var(--brand);color:#fff;border-radius:999px;padding:1px 7px}
+.cal-mev{display:flex;align-items:center;gap:5px;font-size:11.5px;padding:1px 4px;border-radius:4px;white-space:nowrap;overflow:hidden;cursor:pointer}
+.cal-mev i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.cal-mev span{overflow:hidden;text-overflow:ellipsis}
+.cal-mas{border:0;background:none;color:var(--brand);font:inherit;font-size:11.5px;font-weight:600;text-align:left;padding:1px 4px;cursor:pointer}
+.ev-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.ev-ver>p{display:flex;gap:10px;margin:0 0 12px;font-size:14px;line-height:1.45}
+.ev-ver>p>svg{flex:none;margin-top:2px;color:var(--fg-3)}
+.ev-desc{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:13.5px;line-height:1.5}
+.ev-desc p{margin:0 0 4px}.ev-desc ul{margin:4px 0;padding-left:20px}
+.ev-dt{display:flex;gap:6px}
+.ev-dt input,.ev-dt select{min-width:0}
+.ev-dt input[type=date]{flex:1.4}.ev-dt input[type=time]{flex:1}
+.ev-rec{display:grid;grid-template-columns:1.4fr 70px 1fr 1fr 34px;gap:6px;margin-bottom:6px;align-items:center}
+.ev-rec select,.ev-rec input{height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--surface);color:var(--fg);font:inherit;font-size:13px;min-width:0}
+.ev-part{display:flex;flex-wrap:wrap;gap:6px}
+.ev-tb{display:flex;gap:6px;margin-bottom:6px}
+.ev-tkr{display:flex;flex-direction:column;border:1px solid var(--line-soft);border-radius:8px;margin-top:4px;overflow:hidden}
+.ev-tkr:empty{display:none}
+.ev-tkr button{text-align:left;border:0;border-bottom:1px solid var(--line-soft);background:var(--surface);padding:7px 10px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--fg)}
+.ev-tkr button:hover{background:var(--surface-2)}
+.ev-tkc{display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:8px;padding:6px 6px 6px 12px;font-size:13px}
+.ev-adj{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 0}
+.ev-adj .muted{font-size:12px}
+.ev-adj button{margin-left:auto}
+.ev-task{display:flex;gap:10px;background:color-mix(in srgb,var(--gold) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:10px;padding:10px 12px;margin:12px 0;font-size:13px}
+.ev-task>div{display:flex;flex-direction:column;gap:3px}
+.ev-task a{color:var(--fg)}
+.banner.cumple-b{background:color-mix(in srgb,#d6457a 9%,var(--surface));border-color:color-mix(in srgb,#d6457a 40%,var(--line));align-items:center}
+.banner.cumple-b>svg{color:#d6457a}
+.cumple-acc{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle;flex-wrap:wrap}
+@media (max-width:900px){.cal-week{--gut:104px}.cal-gut-h .z,.cal-gut-row .z{width:30px;font-size:10px}.cal-gut-h .lima,.cal-gut-row .lima{width:38px}}
+@media (max-width:700px){
+  .cal-week[style*="--n:7"]{min-width:760px}
+  .cal-body{overflow-x:auto}
+  .cal-mc{min-height:74px}.cal-mev span,.cal-chipev{font-size:10.5px}
+  .ev-rec{grid-template-columns:1fr 64px 1fr;}
+  .ev-rec select[data-k=cuando]{grid-column:1/3}
+  .cal-nav h3{font-size:15px}
+}
+#evF{display:flex;flex-direction:column;gap:14px}
+#evF .sect{margin:0}
+.ev-part .cal-chip:not(.off){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--surface));font-weight:600}
+.ev-part .cal-chip.off{opacity:.75}
+/* deadline de tasks */
+.dl-b{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.dl-b.ok{background:var(--surface-2);color:var(--fg-2);border:1px solid var(--line)}
+.dl-b.pronto{background:var(--warn-soft);color:color-mix(in srgb,var(--warn) 70%,var(--fg));border:1px solid color-mix(in srgb,var(--warn) 45%,transparent)}
+.dl-b.vencido{background:color-mix(in srgb,#c0392b 12%,var(--surface));color:#b03a2e;border:1px solid color-mix(in srgb,#c0392b 40%,transparent)}
+.banner.dl-banner{background:color-mix(in srgb,#c0392b 7%,var(--surface));border-color:color-mix(in srgb,#c0392b 35%,var(--line))}
+.banner.dl-banner>svg{color:#c0392b}
+.dl-list{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:13px}
+.dl-list a{color:var(--fg)}
+.dl-list a:hover{text-decoration:underline}
+.dl-all{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:#b03a2e}
+
 </style>
 </head>
 <body>
@@ -1001,6 +1103,39 @@ const IT_TXT = [
 ];
 const trText = s => LANG !== 'it' ? s : IT_TXT.reduce((acc, [a, b]) => acc.split(a).join(b), s);
 
+/* ---------- calendario ---------- */
+Object.assign(IT, {
+  'Calendario': 'Calendario', 'Eventos, activaciones y recordatorios por correo · hora de Lima con Italia y Argentina': 'Eventi, attivazioni e promemoria via email · ora di Lima con Italia e Argentina',
+  'Nuevo evento': 'Nuovo evento', 'Editar evento': 'Modifica evento', 'Día': 'Giorno', 'Semana': 'Settimana', 'Mes': 'Mese', 'Feriados': 'Festività', 'Todo el día': 'Tutto il giorno', 'todo el día': 'tutto il giorno',
+  'Todo se muestra en hora de Lima. En la vista de día y semana, las columnas de la izquierda indican la hora equivalente en Italia y Argentina. Los eventos privados (🔒) solo los ven quien los creó y sus participantes.': 'Tutto è mostrato in ora di Lima. Nelle viste giorno e settimana, le colonne a sinistra indicano l’ora equivalente in Italia e Argentina. Gli eventi privati (🔒) li vedono solo chi li ha creati e i partecipanti.',
+  'Mostrar u ocultar': 'Mostra o nascondi', 'Feriados de Perú, Italia y Argentina': 'Festività di Perù, Italia e Argentina', 'Anterior': 'Precedente', 'Siguiente': 'Successivo',
+  'feriado regional': 'festività regionale', 'Fuente: date.nager.at': 'Fonte: date.nager.at', 'Se repite cada día': 'Si ripete ogni giorno', 'Se repite cada semana': 'Si ripete ogni settimana', 'Se repite cada mes': 'Si ripete ogni mese', 'Se repite cada año': 'Si ripete ogni anno',
+  'hasta': 'fino al', 'Privado': 'Privato', 'creado por': 'creato da', 'Creado por': 'Creato da', '¡Feliz cumpleaños!': 'Buon compleanno!', 'Cumpleaños': 'Compleanno', 'Enviar saludo': 'Invia auguri', 'Copiar para email': 'Copia per email',
+  'Saludo copiado: pégalo en el correo': 'Auguri copiati: incollali nell’email', 'Hora de Lima · las columnas de Italia y Argentina se calculan solas': 'Ora di Lima · le colonne di Italia e Argentina si calcolano da sole',
+  'Título': 'Titolo', 'Desactivado (por defecto): lo ve y edita todo el equipo. Activado: solo lo ven tú y los participantes, y solo tú puedes editarlo.': 'Disattivato (predefinito): lo vede e modifica tutto il team. Attivato: lo vedete solo tu e i partecipanti, e solo tu puoi modificarlo.',
+  'Repetición': 'Ripetizione', 'No se repite': 'Non si ripete', 'Cada día': 'Ogni giorno', 'Cada semana': 'Ogni settimana', 'Cada mes': 'Ogni mese', 'Cada año': 'Ogni anno', 'Repetir hasta (opcional)': 'Ripeti fino al (facoltativo)',
+  'Recordatorios': 'Promemoria', 'Correo: llega a quien creó el evento y a sus participantes (y a los correos externos). Aviso en el Desk: ventana y notificación del navegador para quien tenga el Desk abierto.': 'Email: arriva a chi ha creato l’evento e ai partecipanti (e alle email esterne). Avviso nel Desk: finestra e notifica del browser per chi ha il Desk aperto.',
+  'Agregar recordatorio': 'Aggiungi promemoria', 'Participantes': 'Partecipanti', 'Reciben los recordatorios. Si no eliges a nadie, el recordatorio llega solo a quien creó el evento.': 'Ricevono i promemoria. Se non scegli nessuno, il promemoria arriva solo a chi ha creato l’evento.',
+  'Correos externos (separados por coma)': 'Email esterne (separate da virgola)', 'Task enlazado': 'Task collegato', 'Descripción': 'Descrizione', 'Archivos adjuntos': 'File allegati',
+  'Hasta 10 archivos de 5 MB cada uno (imágenes, PDF, Word, Excel, texto). Se guardan de forma privada: solo los ven quienes pueden ver el evento.': 'Fino a 10 file da 5 MB ciascuno (immagini, PDF, Word, Excel, testo). Vengono salvati in modo privato: li vede solo chi può vedere l’evento.',
+  'Agregar archivo': 'Aggiungi file', 'Sin recordatorios.': 'Nessun promemoria.', 'Correo': 'Email', 'Aviso en el Desk': 'Avviso nel Desk', 'minutos': 'minuti', 'horas': 'ore', 'días': 'giorni', 'antes': 'prima', 'después': 'dopo',
+  'Todo el equipo': 'Tutto il team', 'Buscar por ticket, N° task o título…': 'Cerca per ticket, N° task o titolo…', 'Quitar enlace': 'Rimuovi collegamento', 'Sin resultados': 'Nessun risultato', 'Negrita': 'Grassetto', 'Lista': 'Elenco', '• Lista': '• Elenco',
+  'Código, plataformas, pasos a seguir…': 'Codice, piattaforme, passi da seguire…', "Ej.: Activación Bono Flash Day's · tkt 10685": "Es.: Attivazione Bonus Flash Day's · tkt 10685", 'Sin archivos.': 'Nessun file.', 'se sube al guardar': 'si carica al salvataggio',
+  'Máximo 10 archivos por evento': 'Massimo 10 file per evento', '¿Eliminar el evento y todas sus repeticiones?': 'Eliminare l’evento e tutte le sue ripetizioni?', '¿Eliminar este evento?': 'Eliminare questo evento?', 'Evento eliminado': 'Evento eliminato',
+  'Escribe un título': 'Scrivi un titolo', 'Indica la fecha de inicio': 'Indica la data di inizio', 'El fin no puede ser anterior al inicio': 'La fine non può essere prima dell’inizio', 'Evento creado': 'Evento creato', 'Evento actualizado': 'Evento aggiornato',
+  'Solo quien lo creó puede editar un evento privado': 'Solo chi l’ha creato può modificare un evento privato', 'El evento no existe o no tienes acceso': 'L’evento non esiste o non hai accesso', 'Recordatorio': 'Promemoria', 'Ocultar por hoy': 'Nascondi per oggi',
+  'Alertas programadas': 'Avvisi programmati', 'pasada': 'passato', 'Programar alerta': 'Programma avviso', 'Crear un evento en el Calendario enlazado a este task, con recordatorio por correo': 'Crea un evento nel Calendario collegato a questo task, con promemoria via email',
+  'Día y mes (sin año). Ese día el equipo verá un aviso en el Desk y recibirá un correo para saludarte. Déjalo vacío si prefieres no mostrarlo.': 'Giorno e mese (senza anno). Quel giorno il team vedrà un avviso nel Desk e riceverà un’email per farti gli auguri. Lascialo vuoto se preferisci non mostrarlo.',
+  'Día y mes, sin año. Ese día el equipo ve un aviso en el Desk y recibe un correo para saludar. La persona también puede ponerlo en «Mi cuenta».': 'Giorno e mese, senza anno. Quel giorno il team vede un avviso nel Desk e riceve un’email per fare gli auguri. La persona può anche inserirlo in «Il mio account».',
+  'Cumpleaños (opcional)': 'Compleanno (facoltativo)', 'Cumpleaños guardado': 'Compleanno salvato', 'Elige día y mes, o deja ambos vacíos': 'Scegli giorno e mese, o lasciali entrambi vuoti', 'Cumpleaños: elige día y mes, o deja ambos vacíos': 'Compleanno: scegli giorno e mese, o lasciali entrambi vuoti',
+  'Tipos de evento (calendario)': 'Tipi di evento (calendario)', 'Todo el día ': 'Tutto il giorno',
+  'Deadline': 'Scadenza', 'Con deadline': 'Con scadenza', 'Deadline vencido': 'Scadenza superata', 'Vence': 'Scade', 'Deadline (opcional)': 'Scadenza (facoltativa)',
+  'Fecha límite del task. Si al día siguiente sigue pendiente, a las 08:00 de Lima sale una alerta general al equipo (correo y aviso en Inicio) para cerrarlo en Zoho Desk y en el proyecto. También se ve en el Calendario.': 'Data limite del task. Se il giorno dopo è ancora in sospeso, alle 08:00 di Lima parte un avviso generale al team (email e avviso nella Home) per chiuderlo in Zoho Desk e nel progetto. Si vede anche nel Calendario.',
+  'Evento público: el recordatorio llega a todo el equipo, para que lo vea quien esté de turno. Evento privado: solo a ti y a los participantes. Los correos externos lo reciben siempre. Aviso en el Desk: ventana y notificación del navegador para quien tenga el Desk abierto.': 'Evento pubblico: il promemoria arriva a tutto il team, così lo vede chi è di turno. Evento privato: solo a te e ai partecipanti. Le email esterne lo ricevono sempre. Avviso nel Desk: finestra e notifica del browser per chi ha il Desk aperto.',
+  'Personas a cargo del evento. En los eventos privados son los únicos (junto contigo) que lo ven y reciben los recordatorios; en los públicos el recordatorio llega igual a todo el equipo.': 'Persone responsabili dell’evento. Negli eventi privati sono gli unici (insieme a te) che lo vedono e ricevono i promemoria; in quelli pubblici il promemoria arriva comunque a tutto il team.',
+});
+IT_RX.push([/^\+(\d+) más$/, '+$1 altri'], [/^(.+): supera 5 MB$/, '$1: supera 5 MB'], [/^Correo no válido: (.+)$/, 'Email non valida: $1']);
+
 'use strict';
 /* =====================================================================
    DESK CENTRALIZADO WEB · Sirplay Soporte
@@ -1095,6 +1230,11 @@ const ICONS = {
   refresh: '<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>',
   cloud: '<path d="M12 13v8"/><path d="m8 17 4-4 4 4"/><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"/>',
   shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  cake: '<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3M12 8v3M17 8v3"/><path d="M7 4h.01M12 4h.01M17 4h.01"/>',
+  clip: '<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+  repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
   download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
   image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
@@ -1133,11 +1273,12 @@ const CAT_DEFAULT = (() => {
   add('motivo_reembolso', ['External Error', 'A solicitud del cliente', 'Solicitud Interna Sirplay', 'Reembolso masivo']);
   add('tipo_enlace', ['Deporte', 'Casino', 'CMS', 'Bonos', 'Sport Manager', 'Otros']);
   add('horas_turno', ['Todos = 8']);
+  add('tipo_evento', ['Activación Jugadon', 'General', 'Reunión', 'Recordatorio']);
   add('tipo_usuario_test', ['User', 'Agency', 'Agency Marketing', 'Cashier', 'Terminal', 'Promoter', 'Operator', 'Master']);
   add('medio_pago', ['Manual', 'Deposito', 'Retiro', 'BIND', 'Totalcoin', 'Mercadopago', 'Spay', 'PIX', 'PayFun', 'Paystack', 'Pagomedios', 'Interact', 'Coinpayment', 'Metamask', 'Changelly', 'Monnify', 'Cartao', 'Interac', 'InPay', 'Nowpayments']);
   return out;
 })();
-const CAT_LABEL = { canal: 'Canales', proveedor: 'Proveedores', idioma: 'Idiomas', tipo_cliente: 'Tipos de cliente', gestion_riesgo: 'Gestión de riesgo', motivo_reembolso: 'Motivos de reembolso', tipo_enlace: 'Tipos de enlace', medio_pago: 'Medios de pago', tipo_usuario_test: 'Tipos de usuario test', horas_turno: 'Horas de turno' };
+const CAT_LABEL = { canal: 'Canales', proveedor: 'Proveedores', idioma: 'Idiomas', tipo_cliente: 'Tipos de cliente', gestion_riesgo: 'Gestión de riesgo', motivo_reembolso: 'Motivos de reembolso', tipo_enlace: 'Tipos de enlace', medio_pago: 'Medios de pago', tipo_usuario_test: 'Tipos de usuario test', horas_turno: 'Horas de turno', tipo_evento: 'Tipos de evento (calendario)' };
 const ROLES = { admin: 'Administrador', soporte: 'Soporte', kam: 'KAM' };
 
 /* ---------- mensajes de error legibles ---------- */
@@ -1209,6 +1350,20 @@ function SupaBackend() {
       const { data, error } = await sb.storage.from('adjuntos').createSignedUrl(path, 3600); if (error) throw error;
       ADJ_CACHE.set(path, { url: data.signedUrl, exp: Date.now() + 3300e3 }); return data.signedUrl;
     },
+    // archivos del calendario (carpeta cal/<uid>/ del bucket privado "adjuntos")
+    async subirArchivo(file, uid) {
+      const limpio = file.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.\-]+/g, '_').slice(-80);
+      const path = `cal/${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}-${limpio}`;
+      const { error } = await sb.storage.from('adjuntos').upload(path, file, { contentType: file.type || 'application/octet-stream', upsert: false });
+      if (error) throw error; return path;
+    },
+    async urlArchivo(path, nombre) {
+      if (!path || path.startsWith('data:')) return path;
+      const { data, error } = await sb.storage.from('adjuntos').createSignedUrl(path, 3600, nombre ? { download: nombre } : undefined);
+      if (error) throw error; return data.signedUrl;
+    },
+    async borrarArchivo(path) { if (path && !path.startsWith('data:')) await sb.storage.from('adjuntos').remove([path]); },
+    async guardarCumple(c) { const { error } = await sb.rpc('guardar_cumple', { p_cumple: c || '' }); if (error) throw error; },
     async borrarAdjunto(ref) { if (ref && ref.startsWith('storage:')) await sb.storage.from('adjuntos').remove([ref.slice(8)]); },
     async changePassword(pw) { const { error } = await sb.auth.updateUser({ password: pw }); if (error) throw error; },
     async resetPassword(email) { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }); if (error) throw error; },
@@ -1237,7 +1392,7 @@ function SupaBackend() {
     },
     subscribe(cb, onStatus) {
       const ch = sb.channel('desk-cambios');
-      ['tasks', 'tickets_proveedor', 'reembolsos', 'clientes', 'enlaces', 'mensajes', 'turnos'].forEach(t =>
+      ['tasks', 'tickets_proveedor', 'reembolsos', 'clientes', 'enlaces', 'mensajes', 'turnos', 'eventos'].forEach(t =>
         ch.on('postgres_changes', { event: '*', schema: 'public', table: t }, p => cb(t, p.eventType, p.new, p.old)));
       ch.subscribe(s => onStatus(s === 'SUBSCRIBED' ? 'on' : (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT' || s === 'CLOSED') ? 'off' : 'wait'));
     },
@@ -1258,9 +1413,25 @@ function DemoBackend() {
     tasks: (DEMO_DATA?.tasks || []).map(x => ({ ...x, created_at: x.fecha, updated_at: x.fecha })),
     tickets_proveedor: (DEMO_DATA?.tickets_proveedor || []).map(x => ({ ...x, created_at: x.fecha, updated_at: x.fecha })),
     reembolsos: [], enlaces: (DEMO_DATA?.enlaces || []).map(x => ({ ...x, activo: true })), historial: [], turnos: [],
-    sesiones: [], eventos_cuenta: [], mensajes: [], respaldos: [], config_reporte: [{ id: 1, activo: false, destinatarios: ['gerencia@sirplay.com'], dia: 1, asunto: 'Desk Centralizado · Reporte mensual de Soporte', mensaje: '' }], envios_reporte: [],
+    sesiones: [], eventos_cuenta: [], mensajes: [], respaldos: [], eventos: [], config_reporte: [{ id: 1, activo: false, destinatarios: ['gerencia@sirplay.com'], dia: 1, asunto: 'Desk Centralizado · Reporte mensual de Soporte', mensaje: '' }], envios_reporte: [],
   };
   let me = db.perfiles[0];
+  { // vista previa: cumpleaños y eventos de ejemplo
+    const L = d => new Date(d.getTime() - 5 * 36e5), mmdd = d => `${String(L(d).getUTCMonth() + 1).padStart(2, '0')}-${String(L(d).getUTCDate()).padStart(2, '0')}`;
+    const hoy = new Date(); db.perfiles.find(p => p.alias === 'Larissa').cumple = mmdd(hoy);
+    db.perfiles.find(p => p.alias === 'Guido').cumple = mmdd(new Date(hoy.getTime() + 4 * 864e5));
+    db.perfiles.find(p => p.alias === 'Giusy').cumple = '03-21';
+    const base = L(hoy), at = (dd, h, m = 0) => new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + dd, h + 5, m)).toISOString();
+    const ev = (o) => db.eventos.push({ id: db.eventos.length + 1, descripcion: '', todo_dia: false, repeticion: '', repetir_hasta: null, privado: false, task_id: null, participantes: [], correos_extra: [], recordatorios: [{ canal: 'email', min: 15, cuando: 'antes' }], adjuntos: [], created_by: 'u-ronny', created_at: now(), updated_at: now(), ...o });
+    const pend = db.tasks.filter(t => !t.resuelto && t.ticket).sort((a, b) => (b.fecha > a.fecha ? 1 : -1)), kd = n => { const x = L(new Date(hoy.getTime() + n * 864e5)); return `${x.getUTCFullYear()}-${String(x.getUTCMonth() + 1).padStart(2, '0')}-${String(x.getUTCDate()).padStart(2, '0')}`; };
+    if (pend[1]) pend[1].deadline = kd(-2); if (pend[2]) pend[2].deadline = kd(1); if (pend[3]) pend[3].deadline = kd(6);
+    const tk = pend[0];
+    ev({ titulo: 'Activación Bono "Flash Day\'s" · San Luis, CABA y Córdoba', tipo: 'Activación Jugadon', inicio: at(1, 22), fin: at(1, 22, 15), descripcion: 'Código: **FLASHDAYDIC**\nCanje, depósito y uso del bono: solo los días indicados.\n- Activar en San Luis\n- Activar en CABA\n- Activar en Córdoba', recordatorios: [{ canal: 'email', min: 5, cuando: 'antes' }, { canal: 'desk', min: 5, cuando: 'despues' }], task_id: tk ? tk.id : null });
+    ev({ titulo: 'Desactivar torneo "777 JUGADON"', tipo: 'Activación Jugadon', inicio: at(3, 23, 30), fin: at(3, 23, 45) });
+    ev({ titulo: 'Reunión semanal de Soporte', tipo: 'Reunión', inicio: at(-2, 10), fin: at(-2, 11), repeticion: 'semanal', participantes: db.perfiles.map(p => p.id), recordatorios: [{ canal: 'desk', min: 10, cuando: 'antes' }] });
+    ev({ titulo: 'Revisar conciliación de reembolsos', tipo: 'Recordatorio', inicio: at(0, 16), fin: at(0, 16, 30), privado: true, created_by: 'u-ronny' });
+    ev({ titulo: 'Cierre de mes · enviar reporte a Italia', tipo: 'General', inicio: at(5, 0), fin: at(5, 0), todo_dia: true, recordatorios: [] });
+  }
   // Vista previa: sesiones SIMULADAS (en producción se registran solas con el uso real)
   const simulados = new Set();
   function demoSesiones(a, b) {
@@ -1345,6 +1516,7 @@ function DemoBackend() {
       if ((t === 'config_reporte' || t === 'envios_reporte') && !isAdmin()) rows = [];
       if (t === 'eventos_cuenta' && !isAdmin()) rows = rows.filter(e => e.usuario === me.id);
       if (t === 'respaldos' && !isAdmin()) rows = [];
+      if (t === 'eventos') rows = rows.filter(e => !e.privado || e.created_by === me.id || (e.participantes || []).includes(me.id));
       return rows.map(x => ({ ...x }));
     },
     async invoke(fn, body) {
@@ -1366,18 +1538,25 @@ function DemoBackend() {
       await wait(); if (ADMIN_ONLY.includes(t) && !isAdmin()) deny();
       if (t === 'clientes' && db.clientes.some(c => norm(c.nombre) === norm(row.nombre))) throw new Error('duplicate key');
       if (t === 'turnos' && db.turnos.some(x => x.usuario === me.id && !x.fin)) throw new Error('Ya tienes un turno abierto');
+      if (t === 'eventos' && row.privado === undefined) row = { ...row, privado: false };
       const n = { ...clean(row), id: nextId(t) }; if (t === 'respaldos') Object.assign(n, { fecha: now(), por: me.id }); triggers(t, n, null); db[t].push(n); if (['tasks', 'tickets_proveedor', 'reembolsos', 'clientes', 'enlaces'].includes(t)) hist(t, n.id, 'INSERT', null);
       return { ...n };
     },
     async update(t, id, patch) {
       await wait(); if (ADMIN_ONLY.includes(t) && !isAdmin()) deny();
       const i = db[t].findIndex(x => x.id === id); if (i < 0) throw new Error('No encontrado');
-      const o = db[t][i], n = { ...o, ...clean(patch) }; triggers(t, n, o);
+      const o = db[t][i], n = { ...o, ...clean(patch) };
+      if (t === 'eventos' && o.privado && o.created_by !== me.id) deny();
+      triggers(t, n, o);
       const d = {}; for (const k in n) if (!['updated_at', 'updated_by'].includes(k) && JSON.stringify(n[k]) !== JSON.stringify(o[k])) d[k] = [o[k] ?? null, n[k] ?? null];
       db[t][i] = n; if (Object.keys(d).length && ['tasks', 'tickets_proveedor', 'reembolsos', 'clientes', 'enlaces'].includes(t)) hist(t, id, 'UPDATE', d);
       return { ...n };
     },
-    async remove(t, id) { await wait(); if (!isAdmin()) deny(); const i = db[t].findIndex(x => x.id === id); if (i >= 0) { hist(t, id, 'DELETE', db[t][i]); db[t].splice(i, 1); } },
+    async subirArchivo(file) { await wait(250); return await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); }); },
+    async urlArchivo(path) { return path; },
+    async borrarArchivo() {},
+    async guardarCumple(c) { me.cumple = c || null; const p = db.perfiles.find(x => x.id === me.id); if (p) p.cumple = me.cumple; },
+    async remove(t, id) { await wait(); if (t === 'eventos') { const e = db.eventos.find(x => x.id === id); if (!e || !(e.created_by === me.id || isAdmin())) deny(); } else if (!isAdmin()) deny(); const i = db[t].findIndex(x => x.id === id); if (i >= 0) { hist(t, id, 'DELETE', db[t][i]); db[t].splice(i, 1); } },
     async historial(t, id) { return db.historial.filter(h => h.tabla === t && h.registro_id === String(id)).reverse(); },
     async historialRango(desde, hasta) { const a = new Date(desde), b = new Date(hasta); return db.historial.filter(h => ['tasks', 'tickets_proveedor'].includes(h.tabla) && new Date(h.fecha) >= a && new Date(h.fecha) <= b); },
     async adminUsers(b) {
@@ -1402,7 +1581,7 @@ function DemoBackend() {
    ===================================================================== */
 let API = null;
 const S = { me: null, perfiles: [], cat: [], clientes: [], tasks: [], tp: [], reemb: [], enlaces: [], turnos: [], msgs: [], online: new Set(), cliById: new Map(), perfilById: new Map(), route: 'inicio', live: 'wait' };
-const KEY = { tasks: 'tasks', tickets_proveedor: 'tp', reembolsos: 'reemb', clientes: 'clientes', enlaces: 'enlaces', perfiles: 'perfiles', catalogos: 'cat', turnos: 'turnos', mensajes: 'msgs' };
+const KEY = { eventos: 'eventos', tasks: 'tasks', tickets_proveedor: 'tp', reembolsos: 'reemb', clientes: 'clientes', enlaces: 'enlaces', perfiles: 'perfiles', catalogos: 'cat', turnos: 'turnos', mensajes: 'msgs' };
 const GRUPO_JUGADON = ['jugadon san luis', 'jugadon caba', 'jugadon cordoba', 'jugadon la rioja', 'jugadon santa fe'];
 const esJugadon = nombre => GRUPO_JUGADON.includes(norm(nombre));
 const isAdmin = () => S.me?.rol === 'admin';
@@ -1469,7 +1648,7 @@ async function closeDrawer(force, silent) {
   if (after) setTimeout(after, 0);
   return true;
 }
-function modal({ title, body, ok = 'Aceptar', cancel = 'Cancelar', danger = false, wide = false, onOk, onMount }) {
+function modal({ title, body, ok = 'Aceptar', cancel = 'Cancelar', danger = false, wide = false, onOk, onMount, onCancel }) {
   return new Promise(res => {
     const scrim = document.createElement('div'); scrim.className = 'scrim top';
     const m = document.createElement('div'); m.className = 'modal'; if (wide) m.style.width = 'min(760px,94vw)';
@@ -1479,7 +1658,7 @@ function modal({ title, body, ok = 'Aceptar', cancel = 'Cancelar', danger = fals
     const kd = e => { if (e.key === 'Escape') { e.stopPropagation(); close(false); } };
     document.addEventListener('keydown', kd, true);
     scrim.onclick = () => close(false);
-    m.querySelector('[data-x]')?.addEventListener('click', () => close(false));
+    m.querySelector('[data-x]')?.addEventListener('click', () => { if (onCancel) onCancel(m); close(false); });
     m.querySelector('[data-ok]')?.addEventListener('click', async () => {
       const b = m.querySelector('[data-ok]');
       if (onOk) { b.disabled = true; try { const r = await onOk(m); if (r === false) { b.disabled = false; return; } close(r ?? true); } catch (e) { b.disabled = false; toastErr(e); } }
@@ -1620,6 +1799,7 @@ const CUR = { paint: null };
 const VIEWS = {
   inicio:    { t: 'Inicio', i: 'home', r: v => viewInicio(v) },
   tasks:     { t: 'Tasks', i: 'tasks', r: v => viewTasks(v), sec: 'Operación', d: 'Registro de tasks e incidencias (ex pestaña Modulo)' },
+  calendario: { t: 'Calendario', i: 'calendar', r: v => viewCalendario(v), d: 'Eventos, activaciones y recordatorios por correo · hora de Lima con Italia y Argentina' },
   tp:        { t: 'Tickets proveedor', i: 'ticket', r: v => viewTP(v), d: 'Tickets a proveedores de casino/deportes y reembolsos' },
   clientes:  { t: 'Clientes', i: 'building', r: v => viewClientes(v), d: 'Ficha centralizada de cada cliente (ex CMS Clientes)' },
   reporte:   { t: 'Reporte de pendientes', i: 'report', r: v => viewReporte(v), sec: 'Reportes', d: 'Listo para copiar como imagen y enviar' },
@@ -1767,9 +1947,9 @@ async function enter(user) {
   } catch (e) { console.error(e); screenMsg('No se pudo cargar', `<p style="margin:0">${esc(niceErr(e))}</p>`); }
 }
 async function loadAll() {
-  const [perfiles, cat, clientes, tasks, tp, reemb, enlaces, turnos, msgs, respaldos] = await Promise.all(
-    ['perfiles', 'catalogos', 'clientes', 'tasks', 'tickets_proveedor', 'reembolsos', 'enlaces', 'turnos', 'mensajes', 'respaldos'].map(t => API.all(t).catch(e => { if (t === 'mensajes' || t === 'respaldos') return []; throw e; })));
-  Object.assign(S, { perfiles, cat: cat.length ? cat : CAT_DEFAULT.map(x => ({ ...x })), clientes, tasks, tp, reemb, enlaces, turnos, msgs, respaldos: respaldos || [] });
+  const [perfiles, cat, clientes, tasks, tp, reemb, enlaces, turnos, msgs, respaldos, eventos] = await Promise.all(
+    ['perfiles', 'catalogos', 'clientes', 'tasks', 'tickets_proveedor', 'reembolsos', 'enlaces', 'turnos', 'mensajes', 'respaldos', 'eventos'].map(t => API.all(t).catch(e => { if (['mensajes', 'respaldos', 'eventos'].includes(t)) return []; throw e; })));
+  Object.assign(S, { perfiles, cat: cat.length ? cat : CAT_DEFAULT.map(x => ({ ...x })), clientes, tasks, tp, reemb, enlaces, turnos, msgs, respaldos: respaldos || [], eventos: eventos || [] });
   reindex();
 }
 
@@ -1852,6 +2032,9 @@ function route(forced) {
   setActions(''); CUR.paint = null;
   const box = $('#view'); box.innerHTML = ''; box.scrollTop = 0; window.scrollTo(0, 0);
   v.r(box);
+  // enlaces directos desde los correos: #/tasks/t/123 · #/calendario/e/45
+  const dl = !forced && location.hash.match(/^#\/?[a-z]+\/(t|e)\/(\d+)/);
+  if (dl) { history.replaceState(null, '', '#/' + r); setTimeout(() => dl[1] === 't' ? openTask(+dl[2]) : verEventoId(+dl[2]), 150); }
   // en tablet/celular los filtros se pliegan detrás de un botón
   $$('.toolbar', box).forEach(tb => {
     if (tb.classList.contains('no-collapse')) return;
@@ -1967,13 +2150,27 @@ function openGuia() {
 }
 
 /* ---------- mi cuenta ---------- */
+// cumpleaños: dos selectores (día y mes) → 'MM-DD'
+function cumpleSelects(v, px) {
+  const [mm, dd] = (v || '-').split('-');
+  return `<select id="${px}D" aria-label="Día"><option value="">${tr('Día')}</option>${[...Array(31)].map((_, i) => `<option value="${pad(i + 1)}" ${dd === pad(i + 1) ? 'selected' : ''}>${i + 1}</option>`).join('')}</select>
+    <select id="${px}M" aria-label="Mes"><option value="">${tr('Mes')}</option>${[...Array(12)].map((_, i) => `<option value="${pad(i + 1)}" ${mm === pad(i + 1) ? 'selected' : ''}>${mesNom(i)}</option>`).join('')}</select>`;
+}
+function leerCumple(px, root) {
+  const d = $(`#${px}D`, root).value, m = $(`#${px}M`, root).value;
+  if (!d && !m) return ''; if (!d || !m) return false;
+  const k = `${m}-${d}`, dias = { '02': 29, '04': 30, '06': 30, '09': 30, '11': 30 }[m] || 31;
+  return +d <= dias ? k : false;
+}
 function openMiCuenta() {
   modal({
     title: 'Mi cuenta', ok: 'Cambiar contraseña',
     body: `<div style="display:flex;gap:12px;align-items:center;margin:8px 0 16px">${avatar(S.me.alias)}<div><b>${esc(S.me.nombre)}</b><div class="muted" style="font-size:13px">${esc(S.me.email)} · ${esc(ROLES[S.me.rol])} · alias «${esc(S.me.alias)}»</div></div></div>
+      <div class="fld" style="margin-bottom:14px"><label>${ico('cake', 'sm')} Cumpleaños ${tip('Día y mes (sin año). Ese día el equipo verá un aviso en el Desk y recibirá un correo para saludarte. Déjalo vacío si prefieres no mostrarlo.')}</label>
+        <div class="ev-dt" style="max-width:340px">${cumpleSelects(S.me.cumple, 'mc')}<button type="button" class="btn sm" id="mcSave">Guardar</button></div></div>
       <div class="row2">${pwField('pw1', 'Nueva contraseña', 'new-password', 'autofocus')}${pwField('pw2', 'Repetir contraseña', 'new-password')}</div>
       <p class="muted" style="font-size:12.5px;margin:10px 0 0">Mínimo 8 caracteres. Para cambiar tu nombre, alias o perfil, pídelo a un administrador.</p>`,
-    onMount: m => bindEyes(m),
+    onMount: m => { bindEyes(m); $('#mcSave', m).onclick = async () => { const c = leerCumple('mc', m); if (c === false) return toast('Elige día y mes, o deja ambos vacíos', { err: true }); try { await API.guardarCumple(c); S.me.cumple = c || null; const p = S.perfilById.get(S.me.id); if (p) p.cumple = S.me.cumple; toast('Cumpleaños guardado'); } catch (e) { toastErr(e); } }; },
     onOk: async m => {
       const a = $('#pw1', m).value, b = $('#pw2', m).value;
       if (a.length < 8) { toast('La contraseña debe tener al menos 8 caracteres', { err: true }); return false; }
@@ -2049,6 +2246,28 @@ function splitCode(text) {
 const kpi = (l, v, h, accent, act, help) => `<div class="kpi ${act ? 'click' : ''}" ${act ? `data-act="${act}"` : ''} style="--accent:${accent || 'transparent'}"><div class="l">${l}${help ? tip(help) : ''}</div><div class="v num">${v}</div><div class="h">${h || '&nbsp;'}</div></div>`;
 const stTask = t => `<button class="st-toggle ${t.resuelto ? 'ok' : 'pe'}" data-tog="${t.id}" title="${t.resuelto ? 'Reabrir' : 'Marcar como resuelto'}"><i></i>${t.resuelto ? 'Resuelto' : 'Pendiente'}</button>`;
 const stTP = t => `<button class="st-toggle ${t.estado === 'Resuelto' ? 'ok' : 'pe'}" data-tog="${t.id}" title="Cambiar estado"><i></i>${esc(t.estado)}</button>`;
+// Deadline: «Vence 30/11» (ámbar si faltan ≤ 2 días) o «Deadline vencido» (rojo) mientras el task siga pendiente
+function dlEstado(t) {
+  if (!t.deadline || t.resuelto) return null;
+  const hoy = limaDayKey(new Date()), d = t.deadline;
+  if (d < hoy) return 'vencido';
+  return (keyToLima(d) - keyToLima(hoy)) / 864e5 <= 2 ? 'pronto' : 'ok';
+}
+const dlFecha = k => { const [y, m, d] = k.split('-'); return `${d}/${m}`; };
+function dlBadge(t) {
+  const e = dlEstado(t); if (!e) return '';
+  return ` <span class="dl-b ${e}" title="${esc(tr('Deadline'))}: ${fmtD(keyToLima(t.deadline))}">${ico('clock', 'xs')} ${e === 'vencido' ? `${tr('Deadline vencido')} · ${dlFecha(t.deadline)}` : `${tr('Vence')} ${dlFecha(t.deadline)}`}</span>`;
+}
+const deadlinesVencidos = () => S.tasks.filter(t => dlEstado(t) === 'vencido').sort((a, b) => (a.deadline > b.deadline ? 1 : -1));
+function deadlineAvisoHTML() {
+  const l = deadlinesVencidos(); if (!l.length) return '';
+  return `<div class="banner dl-banner">${ico('clock')}<div style="flex:1"><b class="nt">${LANG === 'it' ? `${l.length} task con scadenza superata: da chiudere in Zoho Desk e nel progetto` : `${l.length} task con deadline vencido: hay que cerrarlos en Zoho Desk y en el proyecto`}</b>
+    <div class="dl-list">${l.slice(0, 6).map(t => `<a href="#" data-open="${t.id}"><span class="mono">${esc(t.ticket || t.task || '#' + t.id)}</span> · <span class="nt">${esc((t.titulo || '').slice(0, 90))}</span> · <span class="dl-b vencido">${dlFecha(t.deadline)}</span></a>`).join('')}</div><a href="#" class="dl-all" data-dlall>${LANG === 'it' ? 'Vedi tutti nei Task' : 'Ver todos en Tasks'} →</a></div></div>`;
+}
+function alertasTaskHTML(id) {
+  const l = typeof eventosDeTask === 'function' ? eventosDeTask(id) : []; if (!l.length) return '';
+  return `<div class="ev-task">${ico('bell', 'sm')}<div><b>${tr('Alertas programadas')}</b>${l.slice(0, 5).map(({ ev, prox }) => `<a href="#" data-evt="${ev.id}"><span class="nt">${esc(ev.titulo)}</span> · ${ev.todo_dia ? fechaLarga(prox) : fechaLarga(prox) + " " + hhmm(prox)}${prox < new Date() ? ` <span class="muted">(${tr('pasada')})</span>` : ''}</a>`).join('')}</div></div>`;
+}
 function metasHTML(o) {
   const who = uid => uid && aliasOf(uid) ? ` · <b>${esc(aliasOf(uid))}</b>` : '';
   return `<div class="metas">
@@ -2078,6 +2297,8 @@ function viewInicio(root) {
       .filter(x => x.updated_at).sort((a, b) => (b.updated_at > a.updated_at ? 1 : -1)).slice(0, 10);
     root.innerHTML = `
       ${API.mode === 'demo' ? `<div class="banner">${ico('info')}<div><b>Vista previa.</b> Funciona con una copia del histórico en la memoria del navegador (las credenciales de clientes están reemplazadas). Usa «Ver como» arriba para probar los perfiles Administrador, Soporte y KAM. Nada se guarda al recargar.</div></div>` : ''}
+      ${cumpleAvisoHTML()}
+      ${deadlineAvisoHTML()}
       ${respaldoAvisoHTML()}
       ${turnoActivo() ? '' : `<div class="banner" style="align-items:center">${ico('clock')}<div style="flex:1">Aún no iniciaste tu turno. Al iniciarlo se registra la hora y tus pendientes de arranque; al cerrarlo verás el resumen de lo gestionado.</div><button class="btn gold" data-ini>${ico('clock', 'sm')}Iniciar turno</button></div>`}
       <div class="hello"><div><h1>${sal}, ${esc(S.me.alias)}</h1><p>${new Date().toLocaleDateString(LOC(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p></div>
@@ -2100,7 +2321,8 @@ function viewInicio(root) {
       </div>`;
   };
   root.onclick = e => {
-    const o = e.target.closest('[data-open]'); if (o) return openTask(+o.dataset.open);
+    const o = e.target.closest('[data-open]'); if (o) { e.preventDefault(); return openTask(+o.dataset.open); }
+    if (e.target.closest('[data-dlall]')) { e.preventDefault(); Object.assign(FT, { est: 'Deadline vencido', rng: 'todo', desde: '', hasta: '', op: '', page: 0 }); return go('tasks'); }
     const p = e.target.closest('[data-opentp]'); if (p) return openTP(+p.dataset.opentp);
     const g = e.target.closest('[data-go]'); if (g) return go(g.dataset.go);
     if (e.target.closest('[data-ini]')) return iniciarTurno();
@@ -2122,6 +2344,8 @@ function filtTasks() {
     if (!inRange(t.fecha, FT.desde, FT.hasta)) return false;
     if (FT.est === 'Pendiente' && t.resuelto) return false;
     if (FT.est === 'Resuelto' && !t.resuelto) return false;
+    if (FT.est === 'Con deadline' && (!t.deadline || t.resuelto)) return false;
+    if (FT.est === 'Deadline vencido' && dlEstado(t) !== 'vencido') return false;
     if (FT.canal && t.canal !== FT.canal) return false;
     if (FT.op && t.operador !== FT.op) return false;
     if (FT.idioma && t.idioma !== FT.idioma) return false;
@@ -2144,7 +2368,7 @@ function viewTasks(root) {
       <div class="fld" style="min-width:190px"><label>Cliente</label><input id="tkC" placeholder="Todos" value="${esc(FT.cli)}"></div>
       <div class="fld"><label>Canal</label><select id="tkCa">${opts(catVals('canal'), FT.canal, 'Todos')}</select></div>
       <div class="fld"><label>Operador</label><select id="tkO">${opts(operadoresTodos(S.tasks), FT.op, 'Todo el equipo')}</select></div>
-      <div class="fld"><label>Estado</label><select id="tkE">${opts(['Pendiente', 'Resuelto'], FT.est, 'Todos')}</select></div>
+      <div class="fld"><label>Estado</label><select id="tkE">${opts(['Pendiente', 'Resuelto', 'Con deadline', 'Deadline vencido'], FT.est, 'Todos')}</select></div>
       <div class="fld"><label>Tipo</label><select id="tkTi"><option value="">Todos</option>${[['Issue', 'Issue'], ['Tarea', 'Tarea / Solicitud'], ['Sin código', 'Sin código']].map(([v, l]) => `<option value="${v}" ${FT.tipo === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="fld"><label>Idioma</label><select id="tkI">${opts(catVals('idioma'), FT.idioma, 'Todos')}</select></div>
       <div class="fld q"><label>Buscar</label><input type="search" id="tkQ" value="${esc(FT.q)}" placeholder="Ticket, N° task, título, observación, respuesta…"></div>
@@ -2211,7 +2435,7 @@ function viewTasks(root) {
         const sub = [t.observaciones && '💬 ' + t.observaciones, t.respuesta && '↩ ' + t.respuesta].filter(Boolean).join('  ·  ');
         return `<tr data-id="${t.id}"${t.id === ULT.id ? ' class="ult" title="Último task que abriste"' : ''}><td class="nw">${stTask(t)}</td><td class="nw num">${fmtD(t.fecha)}<div class="muted" style="font-size:12px">${toD(t.fecha) ? pad(toD(t.fecha).getHours()) + ':' + pad(toD(t.fecha).getMinutes()) : ''}</div></td><td class="nw hide-md">${esc(t.idioma || '')}</td><td class="nw">${hl(cliName(t.cliente_id), FT.q)}</td><td class="nw hide-sm">${esc(t.canal || '')}</td>
           <td class="nw mono">${hl(t.ticket, FT.q)}</td><td class="nw mono hide-sm">${hl(t.task, FT.q)}${tagTipo(tipoTask(t.task, t.link))}</td>
-          <td class="ttl"><b>${hl(t.titulo, FT.q)}</b>${sub ? `<div class="sub">${hl(sub, FT.q)}</div>` : ''}</td>
+          <td class="ttl"><b>${hl(t.titulo, FT.q)}</b>${dlBadge(t)}${sub ? `<div class="sub">${hl(sub, FT.q)}</div>` : ''}</td>
           <td class="nw hide-sm">${esc(t.operador || '')}</td><td class="nw num hide-md">${fmtD(t.fecha_resolucion)}${t.resuelto_por && aliasOf(t.resuelto_por) ? `<div class="muted" style="font-size:12px">por ${esc(aliasOf(t.resuelto_por))}</div>` : ''}</td>
           <td class="nw hide-sm">${isUrl(t.link) ? `<a class="btn icon sm ghost" href="${esc(t.link)}" target="_blank" rel="noopener" title="Abrir task">${ico('ext', 'sm')}</a>` : ''}</td></tr>`;
       }).join('') : `<tr><td colspan="11"><div class="empty">${ico('inbox')}<div>No hay tasks con estos filtros.</div></div></td></tr>`) + '</tbody>';
@@ -2287,11 +2511,13 @@ function openTask(id, preset = {}) {
     <div class="sect"><h4>${ico('history', 'sm')}Seguimiento</h4>
       <div class="fld"><label>Observaciones</label><textarea name="observaciones" placeholder="Seguimiento interno, ej.: Sin actualización 01/11 · Seguimiento 06/10">${esc(o.observaciones || '')}</textarea><div class="fhint">Al escribir aquí se registra la «Fecha de revisión» (cuenta como revisado en el reporte).</div></div>
       <div class="fld"><label>Respuesta al task / solicitud</label><textarea name="respuesta" placeholder="Comentario de cierre o respuesta recibida">${esc(o.respuesta || '')}</textarea></div>
+      <div class="row2"><div class="fld"><label>${ico('clock', 'sm')} Deadline (opcional) ${tip('Fecha límite del task. Si al día siguiente sigue pendiente, a las 08:00 de Lima sale una alerta general al equipo (correo y aviso en Inicio) para cerrarlo en Zoho Desk y en el proyecto. También se ve en el Calendario.')}</label><input type="date" name="deadline" value="${o.deadline || ''}"></div><div></div></div>
       <label class="switch"><input type="checkbox" name="resuelto" ${o.resuelto ? 'checked' : ''}><b>Resuelto</b><span class="muted" style="font-size:12.5px">la fecha de resolución se registra sola</span></label>
     </div>
+    ${isNew ? '' : alertasTaskHTML(id)}
     ${isNew ? '' : metasHTML(o)}
   </div><div data-pane="hist" hidden></div>`;
-  const foot = `${!isNew && isAdmin() ? `<button class="btn danger" id="dDel">${ico('trash', 'sm')}Eliminar</button>` : ''}${!isNew ? `<button class="btn" id="dMsg" title="Enviar un mensaje a alguien del equipo sobre este task">${ico('mail', 'sm')}Enviar mensaje</button>` : ''}<span class="grow"></span><button class="btn" data-close2>Cancelar</button><button class="btn pri" id="dSave">${ico('check', 'sm')}${isNew ? 'Crear task' : 'Guardar cambios'}</button>`;
+  const foot = `${!isNew && isAdmin() ? `<button class="btn danger" id="dDel">${ico('trash', 'sm')}Eliminar</button>` : ''}${!isNew ? `<button class="btn" id="dMsg" title="Enviar un mensaje a alguien del equipo sobre este task">${ico('mail', 'sm')}Enviar mensaje</button><button class="btn" id="dAlerta" title="Crear un evento en el Calendario enlazado a este task, con recordatorio por correo">${ico('bell', 'sm')}Programar alerta</button>` : ''}<span class="grow"></span><button class="btn" data-close2>Cancelar</button><button class="btn pri" id="dSave">${ico('check', 'sm')}${isNew ? 'Crear task' : 'Guardar cambios'}</button>`;
   const tabs = isNew ? null : `<button class="tab on" data-tab="det">Detalle</button><button class="tab" data-tab="hist">${ico('history', 'sm')}Historial</button>`;
   const d = openDrawer({ title, meta, tabs, body, foot });
   drawerState.rec = { t: 'tasks', id };
@@ -2340,6 +2566,8 @@ function openTask(id, preset = {}) {
   });
   $('[data-close2]', d).onclick = () => closeDrawer();
   $('#dMsg', d) && ($('#dMsg', d).onclick = async () => { if (await closeDrawer()) abrirMensajes(null, { t: 'tasks', id }); });
+  $('#dAlerta', d) && ($('#dAlerta', d).onclick = async () => { if (await closeDrawer()) openEvento(null, { task_id: id, titulo: `${o.ticket || o.task || ''} · ${o.titulo || ''}`.replace(/^ · /, ''), tipo: esJugadon(cliName(o.cliente_id)) ? 'Activación Jugadon' : undefined }); });
+  d.addEventListener('click', async e => { const a = e.target.closest('[data-evt]'); if (!a) return; e.preventDefault(); const ev = (S.eventos || []).find(x => x.id === +a.dataset.evt); if (ev && await closeDrawer()) verEvento(ev); });
   $('#dDel', d) && ($('#dDel', d).onclick = async () => {
     if (!(await confirmDlg(`¿Eliminar definitivamente ${o.ticket || 'este task'}? Queda registrado en el historial.`, { ok: 'Eliminar', danger: true }))) return;
     try { await API.remove('tasks', id); removeLocal('tasks', id); closeDrawer(true); paintAll(); toast('Task eliminado'); } catch (e) { toastErr(e); }
@@ -2352,6 +2580,7 @@ function openTask(id, preset = {}) {
     if (!f.canal) return toast('Elige el canal', { err: true });
     if (!f.titulo) { F('titulo').focus(); return toast('Escribe el título del task', { err: true }); }
     const row = { idioma: f.idioma, cliente_id: cli.id, canal: f.canal, ticket: f.ticket, task: f.task ? f.task.toUpperCase() : null, titulo: f.titulo, link: f.link, operador: f.operador, observaciones: f.observaciones, respuesta: f.respuesta, resuelto: !!f.resuelto };
+    row.deadline = f.deadline || null;
     if (F('ticket').readOnly) { if (isNew || f.canal !== o.canal) row.ticket = null; else delete row.ticket; }
     const b = $('#dSave', d); b.disabled = true;
     try {
@@ -3772,6 +4001,7 @@ function viewUsuarios(root) {
           <div class="fld"><label>Alias (como aparece en «Operador») *</label><input name="alias" value="${esc(o.alias || '')}" placeholder="ej. Yessica"></div></div>
         <div class="row2"><div class="fld"><label>Correo *</label><input name="email" type="email" value="${esc(o.email || '')}" ${isNew ? '' : 'readonly'} placeholder="nombre@sirplay.com"></div>
           <div class="fld"><label>Idioma del usuario</label><select name="idioma"><option value="es" ${o.idioma !== 'it' ? 'selected' : ''}>Español</option><option value="it" ${o.idioma === 'it' ? 'selected' : ''}>Italiano</option></select></div></div>
+        <div class="fld"><label>${ico('cake', 'sm')} Cumpleaños (opcional) ${tip('Día y mes, sin año. Ese día el equipo ve un aviso en el Desk y recibe un correo para saludar. La persona también puede ponerlo en «Mi cuenta».')}</label><div class="ev-dt" style="max-width:300px">${cumpleSelects(o.cumple, 'uc')}</div></div>
         <div class="fld"><label>Perfil</label><div class="seg" id="usRol">${Object.entries(ROLES).map(([k, l]) => `<button type="button" data-v="${k}" class="${o.rol === k ? 'on' : ''}" ${!isNew && o.id === S.me.id && k !== 'admin' ? 'disabled title="No puedes quitarte el perfil de administrador"' : ''}>${l}</button>`).join('')}</div><input type="hidden" name="rol" value="${o.rol}"></div>
         ${isNew ? `<div class="fld"><label>Contraseña inicial *</label><div style="display:flex;gap:6px"><input name="password" class="mono" value="${gen}"><button class="btn" type="button" id="cpw" title="Copiar">${ico('copy', 'sm')}</button></div><div class="fhint">Es temporal: al entrar por primera vez deberá crear la suya.</div></div>
         <label class="switch"><input type="checkbox" name="enviar"><span>Enviar el acceso por correo al usuario</span></label>` : ''}
@@ -3794,9 +4024,11 @@ function viewUsuarios(root) {
           const r = await API.adminUsers({ action: 'create', email: f.email.toLowerCase(), password: f.password, nombre: f.nombre, alias: f.alias, rol: f.rol, idioma: f.idioma, enviar: !!f.enviar });
           S.perfiles = await API.all('perfiles'); reindex(); toast(`Usuario ${f.alias} creado`);
           const np = S.perfiles.find(x => x.email === f.email.toLowerCase()) || { nombre: f.nombre, email: f.email, idioma: f.idioma };
+          const cuN = leerCumple('uc', m); if (cuN && np.id) { try { upsertLocal('perfiles', await API.update('perfiles', np.id, { cumple: cuN })); } catch (e) { /* se puede completar luego */ } }
           setTimeout(() => accesoListo(np, f.password, r), 150);
         } else {
-          const r = await API.update('perfiles', o.id, { nombre: f.nombre, alias: f.alias, rol: f.rol, idioma: f.idioma }); upsertLocal('perfiles', r); toast('Usuario actualizado');
+          const cu = leerCumple('uc', m); if (cu === false) { toast('Cumpleaños: elige día y mes, o deja ambos vacíos', { err: true }); return false; }
+          const r = await API.update('perfiles', o.id, { nombre: f.nombre, alias: f.alias, rol: f.rol, idioma: f.idioma, cumple: cu || null }); upsertLocal('perfiles', r); toast('Usuario actualizado');
           if (o.id === S.me.id) { S.me = r; }
         }
         paint();
@@ -3889,6 +4121,7 @@ async function construirRespaldo(prog = () => {}) {
     await leer('clientes', 'clientes'), await leer('tasks', 'tasks'), await leer('tickets_proveedor', 'tickets a proveedor'), await leer('reembolsos', 'reembolsos'),
     await leer('enlaces', 'enlaces'), await leer('turnos', 'turnos'), await leer('perfiles', 'usuarios'), await leer('catalogos', 'catálogos'),
     await leer('historial', 'historial de cambios'), await leer('eventos_cuenta', 'eventos de cuenta')];
+  const eventos = await leer('eventos', 'calendario');
   prog('Armando el Excel…');
   const ut = clientes.flatMap(c => (c.usuarios_test || []).map(u => ({ cliente_id: c.id, tipo: u.tipo, usuario: u.usuario, password: u.password || '', nota: u.nota || '' })));
   const hojas = [
@@ -3899,6 +4132,7 @@ async function construirRespaldo(prog = () => {}) {
     ['Reembolsos', hojaXL(reemb)],
     ['Enlaces', hojaXL(enlaces, { omit: ['imagen'] })],
     ['Turnos', hojaXL(turnos)],
+    ['Calendario', hojaXL(eventos.map(e => ({ ...e, participantes: (e.participantes || []).map(aliasOf).join(', '), adjuntos: (e.adjuntos || []).map(a => a.nombre).join(', ') })))],
     ['Usuarios', hojaXL(perfiles)],
     ['Catálogos', hojaXL(cat)],
     ['Historial', hojaXL(hist)],
@@ -3979,7 +4213,7 @@ function viewRespaldo(root) {
       <div class="grid">
         <section class="card span-7"><div class="card-h"><h3>Hacer un respaldo</h3><span class="pill ${estado[0]}">${estado[1]}</span></div>
           <div class="card-b" style="display:flex;flex-direction:column;gap:14px">
-            <p style="margin:0"><span class="nt">${L2('Genera un Excel con <b>todo el Desk</b>: clientes y sus accesos, usuarios de prueba, tasks, tickets a proveedor, reembolsos, enlaces, turnos, usuarios, catálogos e historial de cambios.', 'Genera un Excel con <b>tutto il Desk</b>: clienti e relativi accessi, utenti di prova, task, ticket ai fornitori, rimborsi, link, turni, utenti, cataloghi e cronologia delle modifiche.')}</span>${tip('Una hoja por tabla, con los nombres de columna de la base de datos para poder restaurar. No incluye los mensajes internos (son privados) ni las imágenes de los enlaces.')}</p>
+            <p style="margin:0"><span class="nt">${L2('Genera un Excel con <b>todo el Desk</b>: clientes y sus accesos, usuarios de prueba, tasks, tickets a proveedor, reembolsos, enlaces, turnos, calendario, usuarios, catálogos e historial de cambios.', 'Genera un Excel con <b>tutto il Desk</b>: clienti e relativi accessi, utenti di prova, task, ticket ai fornitori, rimborsi, link, turni, calendario, utenti, cataloghi e cronologia delle modifiche.')}</span>${tip('Una hoja por tabla, con los nombres de columna de la base de datos para poder restaurar. No incluye los mensajes internos (son privados) ni las imágenes de los enlaces.')}</p>
             <div class="resp-opts">
               <button class="resp-opt" data-r="local">${ico('download')}<b>Descargar a este equipo</b><span>Se guarda en tu carpeta de Descargas.</span></button>
               <button class="resp-opt" data-r="drive" ${driveListo() ? '' : 'disabled'}>${ico('cloud')}<b>Guardar en Google Drive</b><span>${driveListo() ? `En la carpeta «${esc(CONFIG.DRIVE_CARPETA)}» de tu Drive.` : 'Falta configurar Google (README › Respaldos).'}</span></button>
@@ -4025,6 +4259,472 @@ function viewRespaldo(root) {
     } catch (err) { btns.forEach(x => { x.disabled = x.dataset.r !== 'local' && !driveListo(); }); const p = $('#respProg'); if (p) p.textContent = ''; toastErr(err); }
   };
   CUR.paint = paint; paint();
+}
+
+/* =====================================================================
+   CALENDARIO · eventos, recordatorios, cumpleaños y feriados
+   Todo se muestra en hora de Lima (UTC−5, sin horario de verano), con
+   columnas de referencia para Italia y Argentina.
+   ===================================================================== */
+const LIMA_MS = 5 * 36e5;
+const ZONAS = [
+  { tz: 'Europe/Rome', lbl: 'Italia', cc: 'IT' },
+  { tz: 'America/Argentina/Buenos_Aires', lbl: 'Argentina', cc: 'AR' },
+];
+const DIAS_ES = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'], DIAS_IT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+const diasCorto = () => (LANG === 'it' ? DIAS_IT : DIAS_ES);
+const HORA_PX = 46;
+
+/* ---------- hora de Lima ---------- */
+const lp = d => { const x = new Date(new Date(d).getTime() - LIMA_MS); return { y: x.getUTCFullYear(), m: x.getUTCMonth(), d: x.getUTCDate(), h: x.getUTCHours(), mi: x.getUTCMinutes(), dow: (x.getUTCDay() + 6) % 7 }; };
+const fromLima = (y, m, d, h = 0, mi = 0) => new Date(Date.UTC(y, m, d, h, mi) + LIMA_MS);
+const limaDayKey = d => { const p = lp(d); return `${p.y}-${pad(p.m + 1)}-${pad(p.d)}`; };
+const keyToLima = k => { const [y, m, d] = k.split('-').map(Number); return fromLima(y, m - 1, d); };
+const addDays = (d, n) => new Date(new Date(d).getTime() + n * 864e5);
+const hhmm = d => { const p = lp(d); return `${pad(p.h)}:${pad(p.mi)}`; };
+const horaEn = (d, tz) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz }).format(d);
+const inicioSemana = d => { const p = lp(d); return fromLima(p.y, p.m, p.d - p.dow); };
+const inicioDia = d => { const p = lp(d); return fromLima(p.y, p.m, p.d); };
+const fechaLarga = d => { const p = lp(d); return `${diasCorto()[p.dow]} ${p.d} ${mesNom(p.m).toLowerCase()} ${p.y}`; };
+
+/* ---------- repeticiones ---------- */
+// Devuelve las ocurrencias de un evento que se cruzan con [desde, hasta)
+function ocurrencias(ev, desde, hasta) {
+  const ini = new Date(ev.inicio), fin = new Date(ev.fin), dur = Math.max(0, fin - ini), out = [];
+  const tope = ev.repetir_hasta ? fromLima(...ev.repetir_hasta.split('-').map((v, i) => i === 1 ? v - 1 : +v), 23, 59) : null;
+  if (!ev.repeticion) { if (ini < hasta && new Date(ini.getTime() + Math.max(dur, 1)) > desde) out.push({ ini, fin }); return out; }
+  const b = lp(ini);
+  for (let k = 0; k < 3000; k++) {
+    let o;
+    if (ev.repeticion === 'diaria') o = fromLima(b.y, b.m, b.d + k, b.h, b.mi);
+    else if (ev.repeticion === 'semanal') o = fromLima(b.y, b.m, b.d + 7 * k, b.h, b.mi);
+    else if (ev.repeticion === 'mensual') { o = fromLima(b.y, b.m + k, b.d, b.h, b.mi); if (lp(o).d !== b.d) continue; }
+    else if (ev.repeticion === 'anual') { o = fromLima(b.y + k, b.m, b.d, b.h, b.mi); if (lp(o).d !== b.d) continue; }
+    else break;
+    if (o >= hasta || (tope && o > tope)) break;
+    if (new Date(o.getTime() + Math.max(dur, 1)) > desde) out.push({ ini: o, fin: new Date(o.getTime() + dur) });
+  }
+  return out;
+}
+
+/* ---------- colores por tipo ---------- */
+const CAL_PAL = ['#1f4d3a', '#2f6fb3', '#b98a14', '#7a4fb0', '#c2552d', '#178a7a', '#9a3d6b', '#5b6b2f'];
+const colorTipo = t => {
+  if (t === 'Cumpleaños') return '#d6457a';
+  if (t === 'Feriado') return '#8a7a3c';
+  if (t === 'Deadline') return '#c0392b';
+  const i = catVals('tipo_evento', t).indexOf(t); return CAL_PAL[(i < 0 ? 0 : i) % CAL_PAL.length];
+};
+
+/* ---------- cumpleaños ---------- */
+const cumpleHoy = () => { const p = lp(new Date()), k = `${pad(p.m + 1)}-${pad(p.d)}`; return S.perfiles.filter(x => x.activo !== false && x.cumple === k); };
+function cumplesEn(desde, hasta) {
+  const out = [];
+  S.perfiles.filter(p => p.activo !== false && p.cumple).forEach(p => {
+    const [mm, dd] = p.cumple.split('-').map(Number);
+    for (let y = lp(desde).y; y <= lp(hasta).y; y++) {
+      const d = fromLima(y, mm - 1, dd); if (lp(d).d !== dd) continue;
+      if (d >= addDays(desde, -1) && d < hasta) out.push({ virtual: 'cumple', id: 'c-' + p.id + '-' + y, perfil: p, titulo: (LANG === 'it' ? 'Compleanno di ' : 'Cumpleaños de ') + p.alias, tipo: 'Cumpleaños', todo_dia: true, ini: d, fin: d });
+    }
+  });
+  return out;
+}
+const saludoTexto = p => LANG === 'it'
+  ? `Tanti auguri di buon compleanno, ${p.alias}! 🎂 Ti auguriamo una splendida giornata da parte di tutto il team.`
+  : `¡Feliz cumpleaños, ${p.alias}! 🎂 Que tengas un excelente día, de parte de todo el equipo.`;
+function enviarSaludo(p) {
+  if (p.id === S.me.id) return;
+  MSG.draft = saludoTexto(p);
+  abrirMensajes(p.id);
+}
+
+/* ---------- feriados (servicio público date.nager.at, guardados en el navegador 30 días) ---------- */
+const FER = { paises: (() => { try { return JSON.parse(localStorage.getItem('desk_fer_paises')) || ['PE', 'IT', 'AR']; } catch (e) { return ['PE', 'IT', 'AR']; } })(), datos: {}, cargando: {} };
+const BANDERA = { PE: '🇵🇪', IT: '🇮🇹', AR: '🇦🇷' };
+async function cargarFeriados(year, cc) {
+  const k = `${cc}-${year}`; if (FER.datos[k] || FER.cargando[k]) return;
+  try { const c = JSON.parse(localStorage.getItem('desk_fer_' + k) || 'null'); if (c && Date.now() - c.t < 30 * 864e5) { FER.datos[k] = c.v; return; } } catch (e) {}
+  FER.cargando[k] = true;
+  try {
+    const r = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/${cc}`);
+    if (!r.ok) throw new Error(r.status);
+    const v = (await r.json()).map(h => ({ fecha: h.date, nombre: h.localName || h.name, global: h.global !== false }));
+    FER.datos[k] = v; try { localStorage.setItem('desk_fer_' + k, JSON.stringify({ t: Date.now(), v })); } catch (e) {}
+    if (S.route === 'calendario' && CUR.paint) CUR.paint();
+  } catch (e) { FER.datos[k] = []; }
+  finally { delete FER.cargando[k]; }
+}
+function feriadosEn(desde, hasta) {
+  const out = [];
+  for (let y = lp(desde).y; y <= lp(hasta).y; y++) FER.paises.forEach(cc => {
+    const v = FER.datos[`${cc}-${y}`]; if (!v) { cargarFeriados(y, cc); return; }
+    v.forEach(h => { const d = keyToLima(h.fecha); if (d >= addDays(desde, -1) && d < hasta) out.push({ virtual: 'feriado', id: `f-${cc}-${h.fecha}-${h.nombre}`, titulo: `${BANDERA[cc]} ${h.nombre}`, tipo: 'Feriado', cc, todo_dia: true, ini: d, fin: d, regional: !h.global }); });
+  });
+  return out;
+}
+
+/* ---------- datos del rango ---------- */
+const CAL = { vista: innerWidth < 760 ? 'dia' : 'semana', fecha: new Date(), ocultos: new Set(), feriados: true };
+function itemsEn(desde, hasta) {
+  const out = [];
+  (S.eventos || []).forEach(ev => {
+    if (CAL.ocultos.has(ev.tipo)) return;
+    ocurrencias(ev, desde, hasta).forEach(o => out.push({ ev, id: ev.id, titulo: ev.titulo, tipo: ev.tipo, todo_dia: ev.todo_dia, ini: o.ini, fin: o.fin, privado: ev.privado }));
+  });
+  if (!CAL.ocultos.has('Cumpleaños')) out.push(...cumplesEn(desde, hasta));
+  if (!CAL.ocultos.has('Deadline')) S.tasks.forEach(t => {   // deadlines de tasks pendientes
+    if (!t.deadline || t.resuelto) return; const d = keyToLima(t.deadline);
+    if (d >= addDays(desde, -1) && d < hasta) out.push({ virtual: 'deadline', id: 'd-' + t.id, task: t, titulo: `${t.ticket || t.task || '#' + t.id} · ${t.titulo || ''}`, tipo: 'Deadline', todo_dia: true, ini: d, fin: d, vencido: dlEstado(t) === 'vencido' });
+  });
+  if (CAL.feriados) out.push(...feriadosEn(desde, hasta));
+  return out.sort((a, b) => a.ini - b.ini);
+}
+const cubreDia = (it, dia) => { const a = dia, b = addDays(dia, 1); if (it.todo_dia) { const ka = limaDayKey(it.ini), kb = limaDayKey(it.fin), k = limaDayKey(dia); return k >= ka && k <= kb; } return it.ini < b && it.fin > a || (+it.ini === +it.fin && it.ini >= a && it.ini < b); };
+
+/* ---------- vista ---------- */
+function viewCalendario(root) {
+  setActions(`<button class="btn primary" id="evNew">${ico('plus', 'sm')}<span class="hide-sm">Nuevo evento</span></button>`);
+  $('#evNew').onclick = () => openEvento(null);
+  const paint = () => {
+    const tipos = [...catVals('tipo_evento'), 'Cumpleaños', 'Deadline'];
+    root.innerHTML = `
+      <div class="card cal-card">
+        <div class="cal-bar">
+          <div class="cal-nav"><button class="btn sm" id="calHoy">Hoy</button><button class="btn icon sm" id="calPrev" title="Anterior">${ico('chevL', 'sm')}</button><button class="btn icon sm" id="calNext" title="Siguiente"><span style="display:inline-block;transform:rotate(180deg)">${ico('chevL', 'sm')}</span></button><h3 class="nt" id="calTit"></h3></div>
+          <div class="cal-tools">
+            <span class="seg" id="calVista">${[['dia', 'Día'], ['semana', 'Semana'], ['mes', 'Mes']].map(([k, l]) => `<button type="button" data-v="${k}" class="${CAL.vista === k ? 'on' : ''}">${l}</button>`).join('')}</span>
+          </div>
+        </div>
+        <div class="cal-filtros">
+          ${tipos.map(t => `<button class="cal-chip ${CAL.ocultos.has(t) ? 'off' : ''}" data-tipo="${esc(t)}" title="Mostrar u ocultar"><i style="background:${colorTipo(t)}"></i>${esc(t)}</button>`).join('')}
+          <span class="cal-sep"></span>
+          <button class="cal-chip ${CAL.feriados ? '' : 'off'}" id="calFer" title="Feriados de Perú, Italia y Argentina"><i style="background:${colorTipo('Feriado')}"></i>Feriados</button>
+          ${CAL.feriados ? ['PE', 'IT', 'AR'].map(cc => `<button class="cal-chip cc ${FER.paises.includes(cc) ? '' : 'off'}" data-cc="${cc}">${BANDERA[cc]} ${cc}</button>`).join('') : ''}
+          ${tip('Todo se muestra en hora de Lima. En la vista de día y semana, las columnas de la izquierda indican la hora equivalente en Italia y Argentina. Los eventos privados (🔒) solo los ven quien los creó y sus participantes.')}
+        </div>
+        <div id="calBody" class="cal-body"></div>
+      </div>`;
+    $('#calHoy').onclick = () => { CAL.fecha = new Date(); paint(); };
+    const mover = n => { const p = lp(CAL.fecha); CAL.fecha = CAL.vista === 'mes' ? fromLima(p.y, p.m + n, 1) : addDays(CAL.fecha, n * (CAL.vista === 'semana' ? 7 : 1)); paint(); };
+    $('#calPrev').onclick = () => mover(-1); $('#calNext').onclick = () => mover(1);
+    $('#calVista').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { CAL.vista = b.dataset.v; paint(); } };
+    $('.cal-filtros', root).onclick = e => {
+      const t = e.target.closest('[data-tipo]'); if (t) { const k = t.dataset.tipo; CAL.ocultos.has(k) ? CAL.ocultos.delete(k) : CAL.ocultos.add(k); return paint(); }
+      if (e.target.closest('#calFer')) { CAL.feriados = !CAL.feriados; return paint(); }
+      const c = e.target.closest('[data-cc]'); if (c) { const k = c.dataset.cc; FER.paises = FER.paises.includes(k) ? FER.paises.filter(x => x !== k) : [...FER.paises, k]; try { localStorage.setItem('desk_fer_paises', JSON.stringify(FER.paises)); } catch (er) {} return paint(); }
+    };
+    CAL.vista === 'mes' ? pintarMes() : pintarSemana(CAL.vista === 'dia' ? 1 : 7);
+  };
+
+  function pintarSemana(n) {
+    const d0 = n === 7 ? inicioSemana(CAL.fecha) : inicioDia(CAL.fecha), d1 = addDays(d0, n), dias = [...Array(n)].map((_, i) => addDays(d0, i));
+    const items = itemsEn(d0, d1), hoyK = limaDayKey(new Date());
+    const a = lp(d0), b = lp(addDays(d1, -1));
+    $('#calTit').textContent = n === 1 ? fechaLarga(d0) : `${a.d}${a.m !== b.m ? ' ' + mesNom(a.m).slice(0, 3) : ''} – ${b.d} ${mesNom(b.m).slice(0, 3)} ${b.y}`;
+    const allday = dias.map(d => items.filter(it => it.todo_dia && cubreDia(it, d)));
+    const ref = new Date();
+    const gut = h => { const t = fromLima(lp(d0).y, lp(d0).m, lp(d0).d, h); return `<div class="cal-gut-row">${ZONAS.map(z => `<span class="z">${horaEn(t, z.tz)}</span>`).join('')}<span class="z lima">${pad(h)}:00</span></div>`; };
+    $('#calBody').innerHTML = `
+      <div class="cal-week" style="--n:${n}">
+        <div class="cal-head">
+          <div class="cal-gut-h">${ZONAS.map(z => `<span class="z" title="${z.lbl}: ${horaEn(ref, z.tz)} ahora">${z.cc}</span>`).join('')}<span class="z lima" title="Lima">Lima</span></div>
+          ${dias.map(d => { const p = lp(d), k = limaDayKey(d); return `<div class="cal-dh ${k === hoyK ? 'hoy' : ''}" data-dia="${k}"><span class="dn">${diasCorto()[p.dow]}</span><span class="dd">${p.d}</span></div>`; }).join('')}
+        </div>
+        <div class="cal-allday">
+          <div class="cal-gut-h lbl">Todo el día</div>
+          ${dias.map((d, i) => `<div class="cal-ad" data-ad="${limaDayKey(d)}">${allday[i].map(chipHTML).join('')}</div>`).join('')}
+        </div>
+        <div class="cal-scroll" id="calScroll">
+          <div class="cal-grid">
+            <div class="cal-gut">${[...Array(24)].map((_, h) => gut(h)).join('')}</div>
+            ${dias.map(d => { const k = limaDayKey(d); return `<div class="cal-col ${k === hoyK ? 'hoy' : ''}" data-col="${k}">${[...Array(24)].map((_, h) => `<div class="cal-slot" data-h="${h}"></div>`).join('')}${bloques(items.filter(it => !it.todo_dia && cubreDia(it, d)), d)}${k === hoyK ? `<div class="cal-now" style="top:${(lp(ref).h + lp(ref).mi / 60) * HORA_PX}px"></div>` : ''}</div>`; }).join('')}
+          </div>
+        </div>
+      </div>`;
+    const sc = $('#calScroll'); const ph = lp(new Date()).h; sc.scrollTop = Math.max(0, ((dias.some(d => limaDayKey(d) === hoyK) ? ph - 2 : 7)) * HORA_PX);
+    $('#calBody').onclick = e => {
+      const it = e.target.closest('[data-it]'); if (it) return verItem(it.dataset.it, items);
+      const dh = e.target.closest('[data-dia]'); if (dh && n === 7) { CAL.fecha = keyToLima(dh.dataset.dia); CAL.vista = 'dia'; return paint(); }
+      const ad = e.target.closest('[data-ad]'); if (ad) return openEvento(null, { todo_dia: true, inicio: keyToLima(ad.dataset.ad) });
+      const sl = e.target.closest('.cal-slot'); if (sl) { const col = sl.closest('[data-col]').dataset.col, [y, m, d] = col.split('-').map(Number); const half = e.offsetY > HORA_PX / 2 ? 30 : 0; return openEvento(null, { inicio: fromLima(y, m - 1, d, +sl.dataset.h, half) }); }
+    };
+  }
+
+  // eventos con hora: posición vertical por hora y columnas cuando se superponen
+  function bloques(lista, dia) {
+    const d0 = dia.getTime(), d1 = d0 + 864e5;
+    const bs = lista.map(it => { const a = Math.max(it.ini.getTime(), d0), b = Math.min(Math.max(it.fin.getTime(), it.ini.getTime() + 20 * 6e4), d1); return { it, a, b }; }).sort((x, y) => x.a - y.a || y.b - x.b);
+    const cols = []; let grupo = [], fin = 0; const grupos = [];
+    bs.forEach(x => { if (x.a >= fin && grupo.length) { grupos.push(grupo); grupo = []; } grupo.push(x); fin = Math.max(fin, x.b); });
+    if (grupo.length) grupos.push(grupo);
+    grupos.forEach(g => { const c = []; g.forEach(x => { let i = c.findIndex(e => e <= x.a); if (i < 0) { i = c.length; c.push(0); } c[i] = x.b; x.col = i; }); g.forEach(x => { x.n = c.length; }); });
+    return bs.map(x => {
+      const top = (x.a - d0) / 36e5 * HORA_PX, h = Math.max(22, (x.b - x.a) / 36e5 * HORA_PX - 2), c = colorTipo(x.it.tipo);
+      return `<div class="cal-ev" data-it="${esc(String(x.it.id))}|${x.it.ini.getTime()}" style="top:${top}px;height:${h}px;left:calc(${x.col / x.n * 100}% + 2px);width:calc(${100 / x.n}% - 4px);--c:${c}" title="${esc(x.it.titulo)}"><b class="nt">${x.it.privado ? '🔒 ' : ''}${esc(x.it.titulo)}</b>${h > 30 ? `<span>${hhmm(x.it.ini)}${+x.it.fin !== +x.it.ini ? '–' + hhmm(x.it.fin) : ''}${x.it.ev?.recordatorios?.length ? ' · ' + ico('bell', 'xs') : ''}${x.it.ev?.adjuntos?.length ? ' ' + ico('clip', 'xs') : ''}</span>` : ''}</div>`;
+    }).join('');
+  }
+  const chipHTML = it => `<div class="cal-chipev ${it.regional ? 'reg' : ''}" data-it="${esc(String(it.id))}|${it.ini.getTime()}" style="--c:${colorTipo(it.tipo)}" title="${esc(it.titulo)}${it.regional ? ' (regional)' : ''}"><span class="nt">${it.privado ? '🔒 ' : ''}${it.virtual === 'cumple' ? '🎂 ' : ''}${it.virtual === 'deadline' ? '⏰ ' : ''}${esc(it.titulo)}</span></div>`;
+
+  function pintarMes() {
+    const p = lp(CAL.fecha), m0 = fromLima(p.y, p.m, 1), g0 = inicioSemana(m0), g1 = addDays(g0, 42);
+    const items = itemsEn(g0, g1), hoyK = limaDayKey(new Date());
+    $('#calTit').textContent = `${mesNom(p.m)} ${p.y}`;
+    $('#calBody').innerHTML = `<div class="cal-month">
+      ${diasCorto().map(d => `<div class="cal-mh">${d}</div>`).join('')}
+      ${[...Array(42)].map((_, i) => { const d = addDays(g0, i), q = lp(d), k = limaDayKey(d), del = items.filter(it => cubreDia(it, d)); const ad = del.filter(x => x.todo_dia), tm = del.filter(x => !x.todo_dia), todos = [...ad, ...tm];
+        return `<div class="cal-mc ${q.m !== p.m ? 'fuera' : ''} ${k === hoyK ? 'hoy' : ''}" data-md="${k}"><span class="cal-mn">${q.d}</span>
+          ${todos.slice(0, 3).map(it => it.todo_dia ? chipHTML(it) : `<div class="cal-mev" data-it="${esc(String(it.id))}|${it.ini.getTime()}" style="--c:${colorTipo(it.tipo)}"><i></i><span class="nt">${hhmm(it.ini)} ${it.privado ? '🔒 ' : ''}${esc(it.titulo)}</span></div>`).join('')}
+          ${todos.length > 3 ? `<button class="cal-mas" data-dia="${k}">+${todos.length - 3} más</button>` : ''}</div>`; }).join('')}
+    </div>`;
+    $('#calBody').onclick = e => {
+      const it = e.target.closest('[data-it]'); if (it) return verItem(it.dataset.it, items);
+      const mas = e.target.closest('[data-dia]'); if (mas) { CAL.fecha = keyToLima(mas.dataset.dia); CAL.vista = 'dia'; return paint(); }
+      const c = e.target.closest('[data-md]'); if (c) return openEvento(null, { inicio: fromLima(...c.dataset.md.split('-').map((v, i) => i === 1 ? v - 1 : +v), 9) });
+    };
+  }
+  CUR.paint = paint; paint();
+}
+
+/* ---------- ficha de un evento ---------- */
+function verItem(key, items) {
+  const [id, t] = key.split('|'); const it = items.find(x => String(x.id) === id && x.ini.getTime() === +t) || items.find(x => String(x.id) === id);
+  if (!it) return;
+  if (it.virtual === 'cumple') return verCumple(it.perfil);
+  if (it.virtual === 'deadline') return openTask(it.task.id);
+  if (it.virtual === 'feriado') return modal({ title: it.titulo, body: `<p style="margin:6px 0">${fechaLarga(it.ini)}${it.regional ? ` · <span class="muted">${tr('feriado regional')}</span>` : ''}</p><p class="muted" style="font-size:12.5px;margin:0">${tr('Fuente: date.nager.at')}</p>`, ok: 'Cerrar', cancel: null });
+  verEvento(it.ev, it.ini);
+}
+function verEventoId(id) { const ev = (S.eventos || []).find(e => e.id === id); if (!ev) return toast('El evento no existe o no tienes acceso', { err: true }); go('calendario'); verEvento(ev, new Date(ev.inicio)); }
+const mdLite = s => esc(s || '').split('\n').reduce((acc, l) => {
+  const li = l.match(/^\s*[-•]\s+(.*)$/); const fmt = x => x.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  if (li) { if (!acc.ul) { acc.h += '<ul>'; acc.ul = true; } acc.h += `<li>${fmt(li[1])}</li>`; } else { if (acc.ul) { acc.h += '</ul>'; acc.ul = false; } acc.h += l.trim() ? `<p>${fmt(l)}</p>` : ''; }
+  return acc;
+}, { h: '', ul: false }).h + '';
+const recTxt = r => { const u = r.min % 1440 === 0 && r.min ? [r.min / 1440, LANG === 'it' ? 'giorni' : 'días'] : r.min % 60 === 0 && r.min ? [r.min / 60, LANG === 'it' ? 'ore' : 'horas'] : [r.min, 'min']; return `${r.canal === 'email' ? (LANG === 'it' ? 'Email' : 'Correo') : (LANG === 'it' ? 'Avviso nel Desk' : 'Aviso en el Desk')} · ${r.min ? `${u[0]} ${u[1]} ${r.cuando === 'despues' ? (LANG === 'it' ? 'dopo' : 'después') : (LANG === 'it' ? 'prima' : 'antes')}` : (LANG === 'it' ? 'all’inizio' : 'al inicio')}`; };
+const REP_TXT = { diaria: 'Se repite cada día', semanal: 'Se repite cada semana', mensual: 'Se repite cada mes', anual: 'Se repite cada año' };
+function puedeEditarEv(ev) { return ev && (!ev.privado || ev.created_by === S.me.id); }
+async function verEvento(ev, ini) {
+  ini = ini || new Date(ev.inicio); const fin = new Date(ini.getTime() + (new Date(ev.fin) - new Date(ev.inicio)));
+  const tk = ev.task_id ? S.tasks.find(t => t.id === ev.task_id) : null, part = (ev.participantes || []).map(aliasOf).filter(Boolean);
+  const cuando = ev.todo_dia ? `${fechaLarga(ini)}${limaDayKey(fin) !== limaDayKey(ini) ? ' – ' + fechaLarga(fin) : ''} · ${tr('todo el día')}` : `${fechaLarga(ini)} · ${hhmm(ini)}${+fin !== +ini ? '–' + hhmm(fin) : ''} Lima`;
+  const zonas = ev.todo_dia ? '' : `<div class="muted" style="font-size:12.5px">${ZONAS.map(z => `${z.lbl} ${horaEn(ini, z.tz)}`).join(' · ')}</div>`;
+  const editable = puedeEditarEv(ev);
+  modal({
+    title: `<span class="ev-dot" style="background:${colorTipo(ev.tipo)}"></span>${ev.privado ? '🔒 ' : ''}<span class="nt">${esc(ev.titulo)}</span>`, wide: true,
+    ok: editable ? 'Editar' : 'Cerrar', cancel: editable ? 'Cerrar' : null,
+    body: `<div class="ev-ver">
+      <p>${ico('calendar', 'sm')}<span><b>${cuando}</b>${zonas}${ev.repeticion ? `<div class="muted" style="font-size:12.5px">${ico('repeat', 'xs')} ${tr(REP_TXT[ev.repeticion])}${ev.repetir_hasta ? ` ${tr('hasta')} ${fmtD(keyToLima(ev.repetir_hasta))}` : ''}</div>` : ''}</span></p>
+      <p>${ico('sliders', 'sm')}<span>${esc(ev.tipo)}${ev.privado ? ` · <b>${tr('Privado')}</b>` : ''} · <span class="muted">${tr('creado por')} ${esc(aliasOf(ev.created_by) || '—')}</span></span></p>
+      ${part.length || ev.correos_extra?.length ? `<p>${ico('users', 'sm')}<span>${[...part, ...(ev.correos_extra || [])].map(esc).join(', ')}</span></p>` : ''}
+      ${tk ? `<p>${ico('tasks', 'sm')}<span><a href="#" data-tk="${tk.id}"><b class="nt">${esc(tk.ticket || tk.task || '#' + tk.id)}</b> · <span class="nt">${esc(tk.titulo || '')}</span></a></span></p>` : ''}
+      ${ev.descripcion ? `<div class="ev-desc nt">${mdLite(ev.descripcion)}</div>` : ''}
+      ${ev.recordatorios?.length ? `<p>${ico('bell', 'sm')}<span>${ev.recordatorios.map(r => esc(recTxt(r))).join('<br>')}</span></p>` : ''}
+      ${ev.adjuntos?.length ? `<p>${ico('clip', 'sm')}<span>${ev.adjuntos.map((a, i) => `<a href="#" data-adj="${i}" class="nt">${esc(a.nombre)}</a> <span class="muted">(${(a.tam / 1024).toFixed(0)} KB)</span>`).join('<br>')}</span></p>` : ''}
+    </div>`,
+    onMount: m => {
+      m.addEventListener('click', async e => {
+        const t = e.target.closest('[data-tk]'); if (t) { e.preventDefault(); m.closest('.modal-bg')?.querySelector('[data-x]')?.click(); return openTask(+t.dataset.tk); }
+        const a = e.target.closest('[data-adj]'); if (a) { e.preventDefault(); const f = ev.adjuntos[+a.dataset.adj]; try { const u = await API.urlArchivo(f.path, f.nombre); const l = document.createElement('a'); l.href = u; l.target = '_blank'; l.rel = 'noopener'; if (u.startsWith('data:')) l.download = f.nombre; document.body.appendChild(l); l.click(); l.remove(); } catch (er) { toastErr(er); } }
+      });
+    },
+    onOk: () => { if (editable) setTimeout(() => openEvento(ev), 0); },
+  });
+}
+function verCumple(p) {
+  const mio = p.id === S.me.id;
+  modal({
+    title: `🎂 ${tr(mio ? '¡Feliz cumpleaños!' : 'Cumpleaños')} · <span class="nt">${esc(p.alias)}</span>`, ok: mio ? 'Cerrar' : 'Enviar saludo', cancel: mio ? null : 'Copiar para email',
+    body: `<p style="margin:6px 0">${esc(p.nombre)}</p>${mio ? '' : `<div class="ev-desc nt" style="margin-top:10px">${esc(saludoTexto(p))}</div>`}`,
+    onOk: () => { if (!mio) setTimeout(() => enviarSaludo(p), 0); },
+    onCancel: () => { if (!mio) copyText(saludoTexto(p) + `\n\n${S.me.nombre}`, 'Saludo copiado: pégalo en el correo'); },
+  });
+}
+
+/* ---------- editor ---------- */
+const UNIDADES = [[1, 'minutos'], [60, 'horas'], [1440, 'días']];
+function openEvento(src, preset = {}) {
+  const isNew = !src;
+  if (!isNew && !puedeEditarEv(src)) return toast('Solo quien lo creó puede editar un evento privado', { err: true });
+  const ahora = new Date(), p0 = lp(ahora);
+  let ini = src ? new Date(src.inicio) : preset.inicio ? new Date(preset.inicio) : fromLima(p0.y, p0.m, p0.d, p0.h + 1);
+  let fin = src ? new Date(src.fin) : new Date(ini.getTime() + (preset.todo_dia ? 0 : 30 * 6e4));
+  const o = src ? { ...src } : { titulo: preset.titulo || '', tipo: preset.tipo || catVals('tipo_evento')[0] || 'General', todo_dia: !!preset.todo_dia, repeticion: '', repetir_hasta: null, privado: false, task_id: preset.task_id || null, participantes: [], correos_extra: [], recordatorios: [{ canal: 'email', min: 15, cuando: 'antes' }], adjuntos: [], descripcion: preset.descripcion || '' };
+  let recs = (o.recordatorios || []).map(r => ({ ...r })), adj = (o.adjuntos || []).map(a => ({ ...a })), nuevos = [], part = new Set(o.participantes || []), taskId = o.task_id;
+  const fK = d => limaDayKey(d), tK = d => hhmm(d);
+  const tipos = catVals('tipo_evento', o.tipo);
+  openDrawer({
+    title: isNew ? 'Nuevo evento' : 'Editar evento', meta: isNew ? 'Hora de Lima · las columnas de Italia y Argentina se calculan solas' : `${tr('Creado por')} ${esc(aliasOf(o.created_by) || '—')}`,
+    body: `<form id="evF" class="form" autocomplete="off">
+      <div class="fld"><label>Título</label><input name="titulo" value="${esc(o.titulo)}" maxlength="200" required placeholder="Ej.: Activación Bono Flash Day's · tkt 10685"></div>
+      <div class="row2">
+        <div class="fld"><label>Tipo</label><select name="tipo">${opts(tipos, o.tipo)}</select></div>
+        <div class="fld"><label>&nbsp;</label><label class="switch"><input type="checkbox" name="privado" ${o.privado ? 'checked' : ''}>Privado ${tip('Desactivado (por defecto): lo ve y edita todo el equipo. Activado: solo lo ven tú y los participantes, y solo tú puedes editarlo.')}</label></div>
+      </div>
+      <div class="fld"><label class="switch"><input type="checkbox" name="todo_dia" ${o.todo_dia ? 'checked' : ''}>Todo el día</label></div>
+      <div class="row2 ev-fechas">
+        <div class="fld"><label>Inicio</label><div class="ev-dt"><input type="date" name="d1" value="${fK(ini)}" required><input type="time" name="t1" value="${tK(ini)}" step="300"></div></div>
+        <div class="fld"><label>Fin</label><div class="ev-dt"><input type="date" name="d2" value="${fK(fin)}" required><input type="time" name="t2" value="${tK(fin)}" step="300"></div></div>
+      </div>
+      <div class="fhint" id="evZonas"></div>
+      <div class="row2">
+        <div class="fld"><label>Repetición</label><select name="repeticion">${[['', 'No se repite'], ['diaria', 'Cada día'], ['semanal', 'Cada semana'], ['mensual', 'Cada mes'], ['anual', 'Cada año']].map(([v, l]) => `<option value="${v}" ${o.repeticion === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+        <div class="fld" id="evHasta"><label>Repetir hasta (opcional)</label><input type="date" name="repetir_hasta" value="${o.repetir_hasta || ''}"></div>
+      </div>
+      <div class="sect"><h4>${ico('bell', 'sm')}Recordatorios ${tip('Evento público: el recordatorio llega a todo el equipo, para que lo vea quien esté de turno. Evento privado: solo a ti y a los participantes. Los correos externos lo reciben siempre. Aviso en el Desk: ventana y notificación del navegador para quien tenga el Desk abierto.')}</h4><div id="evRecs"></div><button type="button" class="btn sm" id="evRecAdd">${ico('plus', 'sm')}Agregar recordatorio</button></div>
+      <div class="sect"><h4>${ico('users', 'sm')}Participantes ${tip('Personas a cargo del evento. En los eventos privados son los únicos (junto contigo) que lo ven y reciben los recordatorios; en los públicos el recordatorio llega igual a todo el equipo.')}</h4>
+        <div class="ev-part" id="evPart"></div>
+        <div class="fld" style="margin-top:10px"><label>Correos externos (separados por coma)</label><input name="correos_extra" value="${esc((o.correos_extra || []).join(', '))}" placeholder="persona@empresa.com"></div></div>
+      <div class="sect"><h4>${ico('tasks', 'sm')}Task enlazado</h4><div id="evTk"></div></div>
+      <div class="sect"><h4>${ico('text', 'sm')}Descripción</h4>
+        <div class="ev-tb"><button type="button" class="btn sm" data-md="b" title="Negrita"><b>B</b></button><button type="button" class="btn sm" data-md="l" title="Lista">• Lista</button></div>
+        <div class="fld" style="margin:0"><textarea name="descripcion" rows="5" maxlength="5000" placeholder="Código, plataformas, pasos a seguir…">${esc(o.descripcion || '')}</textarea></div></div>
+      <div class="sect"><h4>${ico('clip', 'sm')}Archivos adjuntos ${tip('Hasta 10 archivos de 5 MB cada uno (imágenes, PDF, Word, Excel, texto). Se guardan de forma privada: solo los ven quienes pueden ver el evento.')}</h4>
+        <div id="evAdj"></div><label class="btn sm" style="margin-top:6px">${ico('plus', 'sm')}Agregar archivo<input type="file" id="evFile" multiple hidden></label></div>
+    </form>`,
+    foot: `${!isNew && (src.created_by === S.me.id || isAdmin()) ? `<button class="btn danger ghost" id="evDel" style="margin-right:auto">${ico('trash', 'sm')}Eliminar</button>` : ''}<button class="btn" data-close2>Cancelar</button><button class="btn primary" id="evSave">${ico('check', 'sm')}Guardar</button>`,
+    onMount: d => {
+      const f = $('#evF', d);
+      const leerFechas = () => {
+        const td = f.todo_dia.checked, [y1, m1, a1] = f.d1.value.split('-').map(Number), [y2, m2, a2] = (f.d2.value || f.d1.value).split('-').map(Number);
+        const [h1, n1] = (f.t1.value || '00:00').split(':').map(Number), [h2, n2] = (f.t2.value || '00:00').split(':').map(Number);
+        return td ? [fromLima(y1, m1 - 1, a1, 0, 0), fromLima(y2, m2 - 1, a2, 0, 0)] : [fromLima(y1, m1 - 1, a1, h1, n1), fromLima(y2, m2 - 1, a2, h2, n2)];
+      };
+      const zonas = () => {
+        const td = f.todo_dia.checked; $$('input[type=time]', f).forEach(x => { x.hidden = td; });
+        $('#evHasta', d).style.visibility = f.repeticion.value ? 'visible' : 'hidden';
+        if (!f.d1.value) return; const [a] = leerFechas();
+        $('#evZonas', d).innerHTML = td ? '' : `${ico('globe', 'xs')} ${ZONAS.map(z => `${z.lbl} <b>${horaEn(a, z.tz)}</b>`).join(' · ')}`;
+      };
+      let dur = fin - ini;
+      f.addEventListener('change', e => {
+        drawerState.dirty = true;
+        if (e.target.name === 'd1' || e.target.name === 't1') { const [a] = leerFechas(); const b = new Date(a.getTime() + Math.max(0, dur)); f.d2.value = fK(b); f.t2.value = tK(b); }
+        if (e.target.name === 'd2' || e.target.name === 't2') { const [a, b] = leerFechas(); dur = b - a; }
+        zonas();
+      });
+      zonas();
+      // recordatorios
+      const pintRecs = () => {
+        $('#evRecs', d).innerHTML = recs.length ? recs.map((r, i) => { const u = UNIDADES.slice().reverse().find(([k]) => r.min % k === 0 && r.min >= k) || [1]; return `<div class="ev-rec" data-i="${i}">
+          <select data-k="canal"><option value="email" ${r.canal === 'email' ? 'selected' : ''}>Correo</option><option value="desk" ${r.canal === 'desk' ? 'selected' : ''}>Aviso en el Desk</option></select>
+          <input type="number" data-k="cant" min="0" max="999" value="${r.min / u[0]}">
+          <select data-k="uni">${UNIDADES.map(([k, l]) => `<option value="${k}" ${k === u[0] ? 'selected' : ''}>${l}</option>`).join('')}</select>
+          <select data-k="cuando"><option value="antes" ${r.cuando !== 'despues' ? 'selected' : ''}>antes</option><option value="despues" ${r.cuando === 'despues' ? 'selected' : ''}>después</option></select>
+          <button type="button" class="btn icon sm ghost" data-del="${i}" title="Quitar">${ico('trash', 'sm')}</button></div>`; }).join('') : '<div class="muted" style="font-size:13px;margin-bottom:6px">Sin recordatorios.</div>';
+      };
+      const leerRecs = () => { recs = $$('.ev-rec', d).map(r => ({ canal: $('[data-k=canal]', r).value, min: Math.max(0, Math.round(+$('[data-k=cant]', r).value || 0) * +$('[data-k=uni]', r).value), cuando: $('[data-k=cuando]', r).value })); };
+      $('#evRecs', d).addEventListener('change', leerRecs);
+      $('#evRecs', d).addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { leerRecs(); recs.splice(+b.dataset.del, 1); drawerState.dirty = true; pintRecs(); } });
+      $('#evRecAdd', d).onclick = () => { leerRecs(); if (recs.length >= 10) return; recs.push({ canal: 'email', min: 15, cuando: 'antes' }); drawerState.dirty = true; pintRecs(); };
+      pintRecs();
+      // participantes
+      const pintPart = () => {
+        const act = S.perfiles.filter(p => p.activo !== false);
+        $('#evPart', d).innerHTML = `<button type="button" class="cal-chip ${act.every(p => part.has(p.id)) ? '' : 'off'}" data-todos>Todo el equipo</button>` + act.map(p => `<button type="button" class="cal-chip ${part.has(p.id) ? '' : 'off'}" data-p="${p.id}">${avatar(p.alias, 'xs')}${esc(p.alias)}</button>`).join('');
+      };
+      $('#evPart', d).onclick = e => { const b = e.target.closest('[data-p]'); const t = e.target.closest('[data-todos]'); const act = S.perfiles.filter(p => p.activo !== false);
+        if (b) part.has(b.dataset.p) ? part.delete(b.dataset.p) : part.add(b.dataset.p);
+        if (t) { if (act.every(p => part.has(p.id))) part.clear(); else act.forEach(p => part.add(p.id)); }
+        if (b || t) { drawerState.dirty = true; pintPart(); } };
+      pintPart();
+      // task enlazado
+      const pintTk = () => {
+        const tk = taskId ? S.tasks.find(t => t.id === taskId) : null;
+        $('#evTk', d).innerHTML = tk ? `<div class="ev-tkc"><span class="nt"><b>${esc(tk.ticket || tk.task || '#' + tk.id)}</b> · ${esc(tk.titulo || '')}</span><button type="button" class="btn icon sm ghost" id="evTkX" title="Quitar enlace">${ico('x', 'sm')}</button></div>`
+          : `<div class="fld" style="margin:0"><input id="evTkQ" placeholder="Buscar por ticket, N° task o título…"></div><div id="evTkR" class="ev-tkr"></div>`;
+        if (tk) $('#evTkX', d).onclick = () => { taskId = null; drawerState.dirty = true; pintTk(); };
+        else $('#evTkQ', d).oninput = debounce(e => { const q = norm(e.target.value); if (q.length < 2) return ($('#evTkR', d).innerHTML = '');
+          const r = S.tasks.filter(t => norm([t.ticket, t.task, t.titulo].join(' ')).includes(q)).sort((a, b) => (b.fecha > a.fecha ? 1 : -1)).slice(0, 8);
+          $('#evTkR', d).innerHTML = r.map(t => `<button type="button" data-tid="${t.id}"><b class="nt">${esc(t.ticket || t.task || '#' + t.id)}</b> <span class="nt">${esc((t.titulo || '').slice(0, 80))}</span> <span class="muted">${fmtD(t.fecha)}</span></button>`).join('') || `<div class="muted" style="font-size:12.5px;padding:6px">${tr('Sin resultados')}</div>`;
+          $('#evTkR', d).onclick = ev2 => { const b = ev2.target.closest('[data-tid]'); if (!b) return; taskId = +b.dataset.tid; const tk2 = S.tasks.find(x => x.id === taskId); if (!f.titulo.value.trim() && tk2) f.titulo.value = `${tk2.ticket || tk2.task || ''} · ${tk2.titulo || ''}`.trim(); drawerState.dirty = true; pintTk(); };
+        }, 200);
+      };
+      pintTk();
+      // descripción: negrita y lista
+      $('.ev-tb', d).onclick = e => { const b = e.target.closest('[data-md]'); if (!b) return; const ta = f.descripcion, a = ta.selectionStart, z = ta.selectionEnd, sel = ta.value.slice(a, z);
+        const rep = b.dataset.md === 'b' ? `**${sel || 'texto'}**` : (sel || 'elemento').split('\n').map(l => '- ' + l.replace(/^\s*[-•]\s+/, '')).join('\n');
+        ta.setRangeText(rep, a, z, 'end'); ta.focus(); drawerState.dirty = true; };
+      // adjuntos
+      const pintAdj = () => {
+        const all = [...adj.map((a, i) => ({ ...a, k: 'a' + i })), ...nuevos.map((n, i) => ({ nombre: n.name, tam: n.size, k: 'n' + i, nuevo: true }))];
+        $('#evAdj', d).innerHTML = all.length ? all.map(a => `<div class="ev-adj">${ico('clip', 'xs')}<span class="nt">${esc(a.nombre)}</span><span class="muted">${(a.tam / 1024).toFixed(0)} KB${a.nuevo ? ' · ' + tr('se sube al guardar') : ''}</span><button type="button" class="btn icon sm ghost" data-adel="${a.k}" title="Quitar">${ico('x', 'sm')}</button></div>`).join('') : '<div class="muted" style="font-size:13px">Sin archivos.</div>';
+      };
+      const agregar = files => { for (const fl of files) { if (adj.length + nuevos.length >= 10) { toast('Máximo 10 archivos por evento', { err: true }); break; } if (fl.size > 5 * 1048576) { toast(`${fl.name}: supera 5 MB`, { err: true }); continue; } nuevos.push(fl); } drawerState.dirty = true; pintAdj(); };
+      $('#evFile', d).onchange = e => { agregar([...e.target.files]); e.target.value = ''; };
+      $('#evAdj', d).onclick = e => { const b = e.target.closest('[data-adel]'); if (!b) return; const k = b.dataset.adel; if (k[0] === 'a') adj.splice(+k.slice(1), 1); else nuevos.splice(+k.slice(1), 1); drawerState.dirty = true; pintAdj(); };
+      d.addEventListener('dragover', e => { if (e.dataTransfer?.types?.includes('Files')) e.preventDefault(); });
+      d.addEventListener('drop', e => { if (e.dataTransfer?.files?.length) { e.preventDefault(); agregar([...e.dataTransfer.files]); } });
+      pintAdj();
+      $('[data-close2]', d).onclick = () => closeDrawer();
+      if ($('#evDel', d)) $('#evDel', d).onclick = async () => {
+        if (!(await confirmDlg(src.repeticion ? '¿Eliminar el evento y todas sus repeticiones?' : '¿Eliminar este evento?', { ok: 'Eliminar', danger: true }))) return;
+        try { await API.remove('eventos', src.id); (src.adjuntos || []).forEach(a => API.borrarArchivo(a.path).catch(() => {})); removeLocal('eventos', src.id); closeDrawer(true); repaint(); toast('Evento eliminado'); } catch (e) { toastErr(e); }
+      };
+      $('#evSave', d).onclick = async () => {
+        const titulo = f.titulo.value.trim(); if (!titulo) return toast('Escribe un título', { err: true });
+        if (!f.d1.value) return toast('Indica la fecha de inicio', { err: true });
+        let [a, b] = leerFechas(); if (b < a) return toast('El fin no puede ser anterior al inicio', { err: true });
+        leerRecs();
+        const extra = f.correos_extra.value.split(/[,;\s]+/).map(x => x.trim()).filter(Boolean);
+        const malo = extra.find(x => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)); if (malo) return toast(`Correo no válido: ${malo}`, { err: true });
+        const btn = $('#evSave', d); btn.disabled = true;
+        try {
+          const subidos = [];
+          for (const fl of nuevos) subidos.push({ path: await API.subirArchivo(fl, S.me.id), nombre: fl.name, tam: fl.size, tipo: fl.type || '' });
+          const quitados = (o.adjuntos || []).filter(x => !adj.some(y => y.path === x.path));
+          const row = { titulo, tipo: f.tipo.value, privado: f.privado.checked, todo_dia: f.todo_dia.checked, inicio: a.toISOString(), fin: b.toISOString(),
+            repeticion: f.repeticion.value, repetir_hasta: f.repeticion.value && f.repetir_hasta.value ? f.repetir_hasta.value : null,
+            participantes: [...part], correos_extra: extra, recordatorios: recs, adjuntos: [...adj, ...subidos], task_id: taskId || null, descripcion: f.descripcion.value.trim() || null };
+          const r = isNew ? await API.insert('eventos', row) : await API.update('eventos', src.id, row);
+          upsertLocal('eventos', r); quitados.forEach(x => API.borrarArchivo(x.path).catch(() => {}));
+          closeDrawer(true); repaint(); toast(isNew ? 'Evento creado' : 'Evento actualizado');
+        } catch (e) { btn.disabled = false; toastErr(e); }
+      };
+    },
+  });
+  drawerState.rec = src ? { t: 'eventos', id: src.id } : null;
+}
+
+/* ---------- avisos dentro del Desk (recordatorios «Aviso en el Desk») ---------- */
+const AVISOS = { vistos: (() => { try { return new Set(JSON.parse(localStorage.getItem('desk_avisos_vistos') || '[]')); } catch (e) { return new Set(); } })() };
+function revisarAvisosDesk() {
+  if (!S.me || !S.eventos) return;
+  const ahora = Date.now(), desde = new Date(ahora - 8 * 864e5), hasta = new Date(ahora + 8 * 864e5);
+  S.eventos.forEach(ev => {
+    const desk = (ev.recordatorios || []).map((r, i) => ({ ...r, i })).filter(r => r.canal === 'desk'); if (!desk.length) return;
+    // públicos: avisan a todo el equipo (lo verá quien esté de turno) · privados: solo a quien lo creó y a sus participantes
+    if (ev.privado && !(ev.created_by === S.me.id || (ev.participantes || []).includes(S.me.id))) return;
+    ocurrencias(ev, desde, hasta).forEach(o => desk.forEach(r => {
+      const t = o.ini.getTime() + (r.cuando === 'despues' ? 1 : -1) * r.min * 6e4, k = `${ev.id}:${o.ini.getTime()}:${r.i}`;
+      if (t > ahora || ahora - t > 15 * 6e4 || AVISOS.vistos.has(k)) return;
+      AVISOS.vistos.add(k); try { localStorage.setItem('desk_avisos_vistos', JSON.stringify([...AVISOS.vistos].slice(-300))); } catch (e) {}
+      const cuando = ev.todo_dia ? fechaLarga(o.ini) : `${fechaLarga(o.ini)} ${hhmm(o.ini)}`;
+      toast(`🔔 ${ev.titulo} · ${cuando}`, { ms: 20000, action: { label: 'Ver', fn: () => verEvento(ev, o.ini) } });
+      try { if ('Notification' in window && Notification.permission === 'granted') new Notification(ev.titulo, { body: `${tr('Recordatorio')} · ${cuando}`, tag: 'desk-ev-' + k }); } catch (e) {}
+    }));
+  });
+}
+setInterval(revisarAvisosDesk, 30000);
+
+/* ---------- aviso de cumpleaños en Inicio ---------- */
+function cumpleAvisoHTML() {
+  const hoy = cumpleHoy(); if (!hoy.length) return '';
+  const k = 'desk_cumple_ok_' + limaDayKey(new Date()); try { if (localStorage.getItem(k)) return ''; } catch (e) {}
+  return `<div class="banner cumple-b">${ico('cake')}<div style="flex:1" class="nt">${hoy.map(p => p.id === S.me.id
+      ? (LANG === 'it' ? `<b>Buon compleanno, ${esc(p.alias)}!</b> Tutto il team ti fa gli auguri. 🎉` : `<b>¡Feliz cumpleaños, ${esc(p.alias)}!</b> Todo el equipo te saluda. 🎉`)
+      : `${LANG === 'it' ? 'Oggi è il compleanno di' : 'Hoy es el cumpleaños de'} <b>${esc(p.nombre)}</b> 🎂 <span class="cumple-acc"><button class="btn sm" data-saludo="${p.id}">${ico('send', 'sm')}${tr('Enviar saludo')}</button><button class="btn sm ghost" data-copsal="${p.id}">${ico('copy', 'sm')}${tr('Copiar para email')}</button></span>`).join('<br>')}</div>
+    <button class="btn icon sm ghost" data-cumple-ok title="${tr('Ocultar por hoy')}">${ico('x', 'sm')}</button></div>`;
+}
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-saludo]'); if (s) { const p = S.perfilById.get(s.dataset.saludo); if (p) enviarSaludo(p); return; }
+  const c = e.target.closest('[data-copsal]'); if (c) { const p = S.perfilById.get(c.dataset.copsal); if (p) copyText(saludoTexto(p) + `\n\n${S.me.nombre}`, 'Saludo copiado: pégalo en el correo'); return; }
+  const ok = e.target.closest('[data-cumple-ok]'); if (ok) { try { localStorage.setItem('desk_cumple_ok_' + limaDayKey(new Date()), '1'); } catch (er) {} ok.closest('.banner')?.remove(); }
+});
+
+/* ---------- próximos eventos de un task (para su ficha) ---------- */
+function eventosDeTask(id) {
+  const ahora = new Date();
+  return (S.eventos || []).filter(e => e.task_id === id).map(e => ({ ev: e, prox: ocurrencias(e, ahora, addDays(ahora, 400))[0]?.ini || new Date(e.inicio) })).sort((a, b) => a.prox - b.prox);
 }
 
 </script>
