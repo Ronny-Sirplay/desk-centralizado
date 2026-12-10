@@ -745,6 +745,14 @@ mark{background:var(--gold-soft);color:inherit;padding:0 1px;border-radius:2px}
 .dl-list a:hover{text-decoration:underline}
 .dl-all{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:#b03a2e}
 
+.desk-alertas{position:fixed;top:76px;right:18px;z-index:95;display:flex;flex-direction:column;gap:10px;width:min(340px,92vw)}
+.desk-alerta{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:12px;box-shadow:var(--shadow-lg);padding:12px 14px;animation:pop2 .2s ease-out}
+.desk-alerta .da-h{display:flex;align-items:center;gap:6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg-3)}
+.desk-alerta .da-x{margin-left:auto;background:none;border:0;font-size:20px;line-height:1;cursor:pointer;color:var(--fg-3)}
+.desk-alerta .da-t{font-weight:700;font-size:15px;margin:6px 0 2px}
+.desk-alerta .da-c{font-size:13px;color:var(--fg-3)}
+.desk-alerta .da-b{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+
 </style>
 </head>
 <body>
@@ -1129,6 +1137,9 @@ Object.assign(IT, {
   'Día y mes, sin año. Ese día el equipo ve un aviso en el Desk y recibe un correo para saludar. La persona también puede ponerlo en «Mi cuenta».': 'Giorno e mese, senza anno. Quel giorno il team vede un avviso nel Desk e riceve un’email per fare gli auguri. La persona può anche inserirlo in «Il mio account».',
   'Cumpleaños (opcional)': 'Compleanno (facoltativo)', 'Cumpleaños guardado': 'Compleanno salvato', 'Elige día y mes, o deja ambos vacíos': 'Scegli giorno e mese, o lasciali entrambi vuoti', 'Cumpleaños: elige día y mes, o deja ambos vacíos': 'Compleanno: scegli giorno e mese, o lasciali entrambi vuoti',
   'Tipos de evento (calendario)': 'Tipi di evento (calendario)', 'Todo el día ': 'Tutto il giorno',
+  'Ver evento': 'Vedi evento', 'Activar notificaciones': 'Attiva notifiche', 'Notificaciones bloqueadas': 'Notifiche bloccate',
+  'Los avisos del Desk aparecerán también como notificación del sistema, aunque el Desk esté en otra pestaña': 'Gli avvisi del Desk appariranno anche come notifica di sistema, anche se il Desk è in un’altra scheda',
+  'El navegador tiene bloqueadas las notificaciones de esta página. Haz clic en el candado a la izquierda de la dirección › Notificaciones › Permitir, y recarga el Desk.': 'Il browser ha bloccato le notifiche di questa pagina. Fai clic sul lucchetto a sinistra dell’indirizzo › Notifiche › Consenti, e ricarica il Desk.',
   'Deadline': 'Scadenza', 'Con deadline': 'Con scadenza', 'Estado de los envíos por correo': 'Stato degli invii via email', 'Aviso': 'Avviso', 'Enviado': 'Inviato', 'Envíos': 'Invii',
   'Últimos recordatorios, deadlines y cumpleaños enviados por correo': 'Ultimi promemoria, scadenze e compleanni inviati via email', 'Todavía no se ha enviado ningún aviso por correo.': 'Non è stato ancora inviato nessun avviso via email.',
   'Si ya pasó la hora de un recordatorio, la programación del servidor no está llamando a la función: revisa el paso 5.7 de la guía (función «recordatorios» publicada sin verificación JWT y 06_programar_recordatorios.sql ejecutado con el mismo CRON_SECRET que está en Secrets).': 'Se l’ora di un promemoria è già passata, la programmazione del server non sta chiamando la funzione: controlla il passo 5.7 della guida (funzione «recordatorios» pubblicata senza verifica JWT e 06_programar_recordatorios.sql eseguito con lo stesso CRON_SECRET presente in Secrets).', 'Deadline vencido': 'Scadenza superata', 'Vence': 'Scade', 'Deadline (opcional)': 'Scadenza (facoltativa)',
@@ -1146,7 +1157,7 @@ IT_RX.push([/^\+(\d+) más$/, '+$1 altri'], [/^(.+): supera 5 MB$/, '$1: supera 
 /* ============ CONFIGURACIÓN (completar al publicar) ============ */
 const CONFIG = {
   SUPABASE_URL: 'https://plvmbzqwbzxmdccsmrdo.supabase.co',        // ej. https://abcdxyz.supabase.co   (Project Settings › API)
-  SUPABASE_ANON_KEY: 'sb_publishable_7s2Zj7HOp0wF-ecQ3urZ1Q_YN5mgslz',   // clave "anon public" o "publishable"  (Project Settings › API)
+  SUPABASE_ANON_KEY: 'sb_publishable_7s2Zj7HOp0wF-ecQ3urZ1Q_YN5mgslZ',   // clave "anon public" o "publishable"  (Project Settings › API)
   GOOGLE_CLIENT_ID: '584136904700-g9fum1e8n2ehdiq7qj9jk8juq8din9f4.apps.googleusercontent.com',    // opcional: respaldos en Google Drive (README › Respaldos). ej. 1234-abc.apps.googleusercontent.com
   DRIVE_CARPETA: 'Desk Centralizado · Respaldos',   // carpeta que se crea en el Drive de quien respalda
 };
@@ -4395,7 +4406,7 @@ function viewCalendario(root) {
       <div class="card cal-card">
         <div class="cal-bar">
           <div class="cal-nav"><button class="btn sm" id="calHoy">Hoy</button><button class="btn icon sm" id="calPrev" title="Anterior">${ico('chevL', 'sm')}</button><button class="btn icon sm" id="calNext" title="Siguiente"><span style="display:inline-block;transform:rotate(180deg)">${ico('chevL', 'sm')}</span></button><h3 class="nt" id="calTit"></h3></div>
-          <div class="cal-tools">${isAdmin() ? `<button class="btn sm ghost" id="calEnv" title="${tr('Últimos recordatorios, deadlines y cumpleaños enviados por correo')}">${ico('mail', 'sm')}<span class="hide-sm">${tr('Envíos')}</span></button>` : ''}
+          <div class="cal-tools">${('Notification' in window && Notification.permission !== 'granted') ? `<button class="btn sm ghost" id="calNotif" title="${tr('Los avisos del Desk aparecerán también como notificación del sistema, aunque el Desk esté en otra pestaña')}">${ico('bell', 'sm')}<span class="hide-sm">${tr(Notification.permission === 'denied' ? 'Notificaciones bloqueadas' : 'Activar notificaciones')}</span></button>` : ''}${isAdmin() ? `<button class="btn sm ghost" id="calEnv" title="${tr('Últimos recordatorios, deadlines y cumpleaños enviados por correo')}">${ico('mail', 'sm')}<span class="hide-sm">${tr('Envíos')}</span></button>` : ''}
             <span class="seg" id="calVista">${[['dia', 'Día'], ['semana', 'Semana'], ['mes', 'Mes']].map(([k, l]) => `<button type="button" data-v="${k}" class="${CAL.vista === k ? 'on' : ''}">${l}</button>`).join('')}</span>
           </div>
         </div>
@@ -4410,6 +4421,7 @@ function viewCalendario(root) {
       </div>`;
     $('#calHoy').onclick = () => { CAL.fecha = new Date(); paint(); };
     if ($('#calEnv')) $('#calEnv').onclick = estadoEnvios;
+    if ($('#calNotif')) $('#calNotif').onclick = () => Notification.permission === 'denied' ? modal({ title: tr('Notificaciones bloqueadas'), body: `<p style="margin:6px 0">${tr('El navegador tiene bloqueadas las notificaciones de esta página. Haz clic en el candado a la izquierda de la dirección › Notificaciones › Permitir, y recarga el Desk.')}</p>`, ok: 'Entendido', cancel: null }) : pedirPermisoAvisos();
     const mover = n => { const p = lp(CAL.fecha); CAL.fecha = CAL.vista === 'mes' ? fromLima(p.y, p.m + n, 1) : addDays(CAL.fecha, n * (CAL.vista === 'semana' ? 7 : 1)); paint(); };
     $('#calPrev').onclick = () => mover(-1); $('#calNext').onclick = () => mover(1);
     $('#calVista').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { CAL.vista = b.dataset.v; paint(); } };
@@ -4700,6 +4712,7 @@ function openEvento(src, preset = {}) {
           const row = { titulo, tipo: f.tipo.value, privado: f.privado.checked, todo_dia: f.todo_dia.checked, inicio: a.toISOString(), fin: b.toISOString(),
             repeticion: f.repeticion.value, repetir_hasta: f.repeticion.value && f.repetir_hasta.value ? f.repetir_hasta.value : null,
             participantes: [...part], correos_extra: extra, recordatorios: recs, adjuntos: [...adj, ...subidos], task_id: taskId || null, descripcion: f.descripcion.value.trim() || null };
+          if ((row.recordatorios || []).some(x => x.canal === 'desk')) pedirPermisoAvisos();
           const r = isNew ? await API.insert('eventos', row) : await API.update('eventos', src.id, row);
           upsertLocal('eventos', r); quitados.forEach(x => API.borrarArchivo(x.path).catch(() => {}));
           closeDrawer(true); repaint(); toast(isNew ? 'Evento creado' : 'Evento actualizado');
@@ -4724,10 +4737,38 @@ function revisarAvisosDesk() {
       if (t > ahora || ahora - t > 120 * 6e4 || AVISOS.vistos.has(k)) return;
       AVISOS.vistos.add(k); try { localStorage.setItem('desk_avisos_vistos', JSON.stringify([...AVISOS.vistos].slice(-300))); } catch (e) {}
       const cuando = ev.todo_dia ? fechaLarga(o.ini) : `${fechaLarga(o.ini)} ${hhmm(o.ini)}`;
-      toast(`🔔 ${ev.titulo} · ${cuando}`, { ms: 20000, action: { label: 'Ver', fn: () => verEvento(ev, o.ini) } });
-      try { if ('Notification' in window && Notification.permission === 'granted') new Notification(ev.titulo, { body: `${tr('Recordatorio')} · ${cuando}`, tag: 'desk-ev-' + k }); } catch (e) {}
+      alertaDesk(ev, o.ini, cuando, k);
     }));
   });
+}
+/* tarjeta fija arriba a la derecha: no desaparece sola, suena y parpadea en la pestaña hasta que alguien la cierra */
+function alertaDesk(ev, ini, cuando, k) {
+  let box = $('.desk-alertas'); if (!box) { box = document.createElement('div'); box.className = 'desk-alertas'; document.body.appendChild(box); }
+  const el = document.createElement('div'); el.className = 'desk-alerta'; el.style.borderLeftColor = colorTipo(ev.tipo);
+  el.innerHTML = `<div class="da-h">${ico('bell', 'sm')}<b>${tr('Recordatorio')}</b><button type="button" class="da-x" title="${tr('Cerrar')}">×</button></div>
+    <div class="da-t nt">${esc(ev.titulo)}</div><div class="da-c">${esc(cuando)} · Lima</div>
+    <div class="da-b"><button type="button" class="btn sm" data-a="ver">${tr('Ver evento')}</button><button type="button" class="btn sm primary" data-a="ok">${tr('Entendido')}</button></div>`;
+  const cerrar = () => { el.remove(); if (!$('.desk-alerta')) parpadeo(false); };
+  el.querySelector('.da-x').onclick = cerrar; el.querySelector('[data-a=ok]').onclick = cerrar;
+  el.querySelector('[data-a=ver]').onclick = () => { cerrar(); verEvento(ev, ini); };
+  box.prepend(el); sonido(); parpadeo(true);
+  try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification('🔔 ' + ev.titulo, { body: `${tr('Recordatorio')} · ${cuando}`, tag: 'desk-ev-' + k, requireInteraction: true }); n.onclick = () => { window.focus(); n.close(); }; } } catch (e) {}
+}
+function sonido() {
+  try { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const a = new C();
+    [0, .28].forEach(t => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination);
+      g.gain.setValueAtTime(.0001, a.currentTime + t); g.gain.exponentialRampToValueAtTime(.25, a.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + t + .22);
+      o.start(a.currentTime + t); o.stop(a.currentTime + t + .25); });
+  } catch (e) {}
+}
+let _parp = null, _tit0 = '';
+function parpadeo(on) {
+  if (on && !_parp) { _tit0 = document.title; let f = false; _parp = setInterval(() => { f = !f; document.title = f ? `🔔 ${tr('Recordatorio')}` : _tit0; }, 1200); }
+  if (!on && _parp) { clearInterval(_parp); _parp = null; document.title = _tit0; }
+}
+/* permiso para avisos de Windows/Mac aunque el Desk esté en otra pestaña o minimizado */
+function pedirPermisoAvisos() {
+  try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(() => { if (S.route === 'calendario') route('calendario'); }); } catch (e) {}
 }
 setInterval(revisarAvisosDesk, 30000);
 setTimeout(revisarAvisosDesk, 4000);
