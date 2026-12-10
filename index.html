@@ -1129,7 +1129,9 @@ Object.assign(IT, {
   'Día y mes, sin año. Ese día el equipo ve un aviso en el Desk y recibe un correo para saludar. La persona también puede ponerlo en «Mi cuenta».': 'Giorno e mese, senza anno. Quel giorno il team vede un avviso nel Desk e riceve un’email per fare gli auguri. La persona può anche inserirlo in «Il mio account».',
   'Cumpleaños (opcional)': 'Compleanno (facoltativo)', 'Cumpleaños guardado': 'Compleanno salvato', 'Elige día y mes, o deja ambos vacíos': 'Scegli giorno e mese, o lasciali entrambi vuoti', 'Cumpleaños: elige día y mes, o deja ambos vacíos': 'Compleanno: scegli giorno e mese, o lasciali entrambi vuoti',
   'Tipos de evento (calendario)': 'Tipi di evento (calendario)', 'Todo el día ': 'Tutto il giorno',
-  'Deadline': 'Scadenza', 'Con deadline': 'Con scadenza', 'Deadline vencido': 'Scadenza superata', 'Vence': 'Scade', 'Deadline (opcional)': 'Scadenza (facoltativa)',
+  'Deadline': 'Scadenza', 'Con deadline': 'Con scadenza', 'Estado de los envíos por correo': 'Stato degli invii via email', 'Aviso': 'Avviso', 'Enviado': 'Inviato', 'Envíos': 'Invii',
+  'Últimos recordatorios, deadlines y cumpleaños enviados por correo': 'Ultimi promemoria, scadenze e compleanni inviati via email', 'Todavía no se ha enviado ningún aviso por correo.': 'Non è stato ancora inviato nessun avviso via email.',
+  'Si ya pasó la hora de un recordatorio, la programación del servidor no está llamando a la función: revisa el paso 5.7 de la guía (función «recordatorios» publicada sin verificación JWT y 06_programar_recordatorios.sql ejecutado con el mismo CRON_SECRET que está en Secrets).': 'Se l’ora di un promemoria è già passata, la programmazione del server non sta chiamando la funzione: controlla il passo 5.7 della guida (funzione «recordatorios» pubblicata senza verifica JWT e 06_programar_recordatorios.sql eseguito con lo stesso CRON_SECRET presente in Secrets).', 'Deadline vencido': 'Scadenza superata', 'Vence': 'Scade', 'Deadline (opcional)': 'Scadenza (facoltativa)',
   'Fecha límite del task. Si al día siguiente sigue pendiente, a las 08:00 de Lima sale una alerta general al equipo (correo y aviso en Inicio) para cerrarlo en Zoho Desk y en el proyecto. También se ve en el Calendario.': 'Data limite del task. Se il giorno dopo è ancora in sospeso, alle 08:00 di Lima parte un avviso generale al team (email e avviso nella Home) per chiuderlo in Zoho Desk e nel progetto. Si vede anche nel Calendario.',
   'Evento público: el recordatorio llega a todo el equipo, para que lo vea quien esté de turno. Evento privado: solo a ti y a los participantes. Los correos externos lo reciben siempre. Aviso en el Desk: ventana y notificación del navegador para quien tenga el Desk abierto.': 'Evento pubblico: il promemoria arriva a tutto il team, così lo vede chi è di turno. Evento privato: solo a te e ai partecipanti. Le email esterne lo ricevono sempre. Avviso nel Desk: finestra e notifica del browser per chi ha il Desk aperto.',
   'Personas a cargo del evento. En los eventos privados son los únicos (junto contigo) que lo ven y reciben los recordatorios; en los públicos el recordatorio llega igual a todo el equipo.': 'Persone responsabili dell’evento. Negli eventi privati sono gli unici (insieme a te) che lo vedono e ricevono i promemoria; in quelli pubblici il promemoria arriva comunque a tutto il team.',
@@ -1315,6 +1317,7 @@ function SupaBackend() {
       }
       return out;
     },
+    async avisosRecientes() { return chk(await sb.from('avisos_enviados').select('*').order('enviado_at', { ascending: false }).limit(25)); },
     async insert(t, row) { return chk(await sb.from(t).insert(clean(row)).select().single()); },
     async update(t, id, patch) { return chk(await sb.from(t).update(clean(patch)).eq('id', id).select().single()); },
     async remove(t, id) {
@@ -1413,7 +1416,7 @@ function DemoBackend() {
     tasks: (DEMO_DATA?.tasks || []).map(x => ({ ...x, created_at: x.fecha, updated_at: x.fecha })),
     tickets_proveedor: (DEMO_DATA?.tickets_proveedor || []).map(x => ({ ...x, created_at: x.fecha, updated_at: x.fecha })),
     reembolsos: [], enlaces: (DEMO_DATA?.enlaces || []).map(x => ({ ...x, activo: true })), historial: [], turnos: [],
-    sesiones: [], eventos_cuenta: [], mensajes: [], respaldos: [], eventos: [], config_reporte: [{ id: 1, activo: false, destinatarios: ['gerencia@sirplay.com'], dia: 1, asunto: 'Desk Centralizado · Reporte mensual de Soporte', mensaje: '' }], envios_reporte: [],
+    sesiones: [], eventos_cuenta: [], mensajes: [], respaldos: [], eventos: [], avisos_enviados: [], config_reporte: [{ id: 1, activo: false, destinatarios: ['gerencia@sirplay.com'], dia: 1, asunto: 'Desk Centralizado · Reporte mensual de Soporte', mensaje: '' }], envios_reporte: [],
   };
   let me = db.perfiles[0];
   { // vista previa: cumpleaños y eventos de ejemplo
@@ -1519,6 +1522,7 @@ function DemoBackend() {
       if (t === 'eventos') rows = rows.filter(e => !e.privado || e.created_by === me.id || (e.participantes || []).includes(me.id));
       return rows.map(x => ({ ...x }));
     },
+    async avisosRecientes() { return isAdmin() ? [...db.avisos_enviados].sort((a, b) => (b.enviado_at > a.enviado_at ? 1 : -1)).slice(0, 25) : []; },
     async invoke(fn, body) {
       await wait(500); if (!isAdmin()) deny();
       if (fn === 'reporte-mensual') { if (body.modo === 'preview') return { ok: true, html: null, demo: true }; db.envios_reporte.unshift({ id: db.envios_reporte.length + 1, fecha: now(), periodo: body.periodo, destinatarios: body.destinatarios || db.config_reporte[0].destinatarios, prueba: !!body.destinatarios, estado: 'enviado', detalle: 'Vista previa: no se envió ningún correo real', usuario: me.id }); return { ok: true, demo: true }; }
@@ -4391,7 +4395,7 @@ function viewCalendario(root) {
       <div class="card cal-card">
         <div class="cal-bar">
           <div class="cal-nav"><button class="btn sm" id="calHoy">Hoy</button><button class="btn icon sm" id="calPrev" title="Anterior">${ico('chevL', 'sm')}</button><button class="btn icon sm" id="calNext" title="Siguiente"><span style="display:inline-block;transform:rotate(180deg)">${ico('chevL', 'sm')}</span></button><h3 class="nt" id="calTit"></h3></div>
-          <div class="cal-tools">
+          <div class="cal-tools">${isAdmin() ? `<button class="btn sm ghost" id="calEnv" title="${tr('Últimos recordatorios, deadlines y cumpleaños enviados por correo')}">${ico('mail', 'sm')}<span class="hide-sm">${tr('Envíos')}</span></button>` : ''}
             <span class="seg" id="calVista">${[['dia', 'Día'], ['semana', 'Semana'], ['mes', 'Mes']].map(([k, l]) => `<button type="button" data-v="${k}" class="${CAL.vista === k ? 'on' : ''}">${l}</button>`).join('')}</span>
           </div>
         </div>
@@ -4405,6 +4409,7 @@ function viewCalendario(root) {
         <div id="calBody" class="cal-body"></div>
       </div>`;
     $('#calHoy').onclick = () => { CAL.fecha = new Date(); paint(); };
+    if ($('#calEnv')) $('#calEnv').onclick = estadoEnvios;
     const mover = n => { const p = lp(CAL.fecha); CAL.fecha = CAL.vista === 'mes' ? fromLima(p.y, p.m + n, 1) : addDays(CAL.fecha, n * (CAL.vista === 'semana' ? 7 : 1)); paint(); };
     $('#calPrev').onclick = () => mover(-1); $('#calNext').onclick = () => mover(1);
     $('#calVista').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { CAL.vista = b.dataset.v; paint(); } };
@@ -4483,6 +4488,26 @@ function viewCalendario(root) {
     };
   }
   CUR.paint = paint; paint();
+}
+// la línea roja de «ahora» avanza cada minuto; a medianoche se redibuja el calendario
+setInterval(() => {
+  if (S.route !== 'calendario') return;
+  const n = $('.cal-now'), col = n && n.closest('[data-col]');
+  if (n && col && col.dataset.col !== limaDayKey(new Date())) return CUR.paint && CUR.paint();
+  if (n) { const p = lp(new Date()); n.style.top = `${(p.h + p.mi / 60) * HORA_PX}px`; }
+}, 30000);
+
+/* ---------- estado de los envíos (solo admins) ---------- */
+async function estadoEnvios() {
+  let rows = [];
+  try { rows = await API.avisosRecientes(); } catch (e) { return toastErr(e); }
+  const que = c => { const [k, id, ...r] = c.split(':');
+    if (k === 'rec') { const ev = (S.eventos || []).find(e => e.id === +id); return `${tr('Recordatorio')} · ${esc(ev ? ev.titulo : '#' + id)}`; }
+    if (k === 'deadline') { const t = S.tasks.find(x => x.id === +id); return `${tr('Deadline')} · ${esc(t ? (t.ticket || t.task || '#' + id) : '#' + id)}`; }
+    if (k === 'cumple') return `${tr('Cumpleaños')} · ${esc(aliasOf(r[0]) || '')}`; return esc(c); };
+  modal({ title: tr('Estado de los envíos por correo'), wide: true, ok: 'Cerrar', cancel: null,
+    body: rows.length ? `<div class="tbl-wrap" style="max-height:60vh"><table class="t"><thead><tr><th>${tr('Fecha')}</th><th>${tr('Aviso')}</th><th>${tr('Estado')}</th></tr></thead><tbody>${rows.map(r => `<tr><td class="num nw">${fmtDT(r.enviado_at)}</td><td class="nt">${que(r.clave)}</td><td>${r.estado === 'error' ? `<span class="pill bad">${tr('Error')}</span><div class="muted nt" style="font-size:12px;max-width:340px">${esc(r.detalle || '')}</div>` : `<span class="pill ok">${tr('Enviado')}</span>`}</td></tr>`).join('')}</tbody></table></div>`
+      : `<p style="margin:6px 0">${tr('Todavía no se ha enviado ningún aviso por correo.')}</p><p class="muted" style="font-size:13px">${tr('Si ya pasó la hora de un recordatorio, la programación del servidor no está llamando a la función: revisa el paso 5.7 de la guía (función «recordatorios» publicada sin verificación JWT y 06_programar_recordatorios.sql ejecutado con el mismo CRON_SECRET que está en Secrets).')}</p>` });
 }
 
 /* ---------- ficha de un evento ---------- */
@@ -4696,7 +4721,7 @@ function revisarAvisosDesk() {
     if (ev.privado && !(ev.created_by === S.me.id || (ev.participantes || []).includes(S.me.id))) return;
     ocurrencias(ev, desde, hasta).forEach(o => desk.forEach(r => {
       const t = o.ini.getTime() + (r.cuando === 'despues' ? 1 : -1) * r.min * 6e4, k = `${ev.id}:${o.ini.getTime()}:${r.i}`;
-      if (t > ahora || ahora - t > 15 * 6e4 || AVISOS.vistos.has(k)) return;
+      if (t > ahora || ahora - t > 120 * 6e4 || AVISOS.vistos.has(k)) return;
       AVISOS.vistos.add(k); try { localStorage.setItem('desk_avisos_vistos', JSON.stringify([...AVISOS.vistos].slice(-300))); } catch (e) {}
       const cuando = ev.todo_dia ? fechaLarga(o.ini) : `${fechaLarga(o.ini)} ${hhmm(o.ini)}`;
       toast(`🔔 ${ev.titulo} · ${cuando}`, { ms: 20000, action: { label: 'Ver', fn: () => verEvento(ev, o.ini) } });
@@ -4705,6 +4730,7 @@ function revisarAvisosDesk() {
   });
 }
 setInterval(revisarAvisosDesk, 30000);
+setTimeout(revisarAvisosDesk, 4000);
 
 /* ---------- aviso de cumpleaños en Inicio ---------- */
 function cumpleAvisoHTML() {
